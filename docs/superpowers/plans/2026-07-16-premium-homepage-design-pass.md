@@ -14,7 +14,7 @@
 - **Keep red (`--red` `#e4272b`) as the dominant brand color.** Do NOT demote or reduce red. Premium lift comes from richer surrounds, not less red.
 - **Light-only.** No dark mode. Do not add `prefers-color-scheme` theming.
 - **Real imagery already exists** in `public/images/` — 8 studio unit shots at `public/images/fleet/{id}.png` (id = `src/lib/fleet.ts` item id), plus scenes `hero-excavator.png`, `promo-booking.png`, `promo-project.png`. These are AI-generated renders (representative, not literal photos of MBD-JR's units) — treat as final assets, swappable later with zero layout change.
-- **Retire the cartoon SVGs** (`EquipmentSvg`, `HeroExcavator` in `src/components/equipment/equipment-svg.tsx`) from hero/fleet/promo. Do not delete the file until Task 9 confirms no remaining imports.
+- **Retire the cartoon SVGs** (`EquipmentSvg`, `HeroExcavator` in `src/components/equipment/equipment-svg.tsx`) from hero/fleet/promo. NOTE: `equipment-svg.tsx` is NOT deleted — the out-of-scope booking modal (`src/components/booking/step-equipment.tsx`) still uses `EquipmentSvg` for its equipment thumbnail. The file stays; only the homepage stops using it.
 - **All images** need meaningful `alt`; never ship raw 2 MB PNGs — always via `next/image` (auto WebP/AVIF).
 - **Accessibility preserved:** keep `prefers-reduced-motion` fallbacks, focus-visible rings, `aria-hidden` on decorative elements.
 - **No test runner exists.** Per-task verification = (1) `pnpm lint` clean, (2) `pnpm build` typechecks/compiles, (3) browser screenshot at the affected section matches the task's acceptance criteria, (4) no new browser-console errors. Dev server: `pnpm dev` on `http://localhost:3000`.
@@ -37,7 +37,7 @@
 | `src/components/sections/how-it-works.tsx` | Connective progress line | 7 |
 | `src/components/sections/brands.tsx` | Refined uniform strip (+ real-logo follow-up) | 8 |
 | `src/components/layout/site-footer.tsx` | Top accent + link hover | 9 |
-| `src/components/equipment/equipment-svg.tsx` | Delete if unused | 9 |
+| `src/components/equipment/equipment-svg.tsx` | KEEP — still used by out-of-scope booking modal | 9 |
 
 ---
 
@@ -688,17 +688,13 @@ to:
 
 (Adds `relative` and inserts the accent span as the footer's first child, immediately before the existing `<div className="mx-auto max-w-site px-6">` on line 17.)
 
-- [ ] **Step 2: Confirm the cartoon SVG file is unused, then delete it**
+- [ ] **Step 2: Confirm SVG usage — DO NOT delete (booking modal still uses it)**
 
 Run:
 ```bash
 grep -rn "equipment-svg\|EquipmentSvg\|HeroExcavator" src/
 ```
-Expected: no matches (Tasks 3 & 4 removed the last usages). If clean, delete the file:
-```bash
-git rm src/components/equipment/equipment-svg.tsx
-```
-Then check `src/types/booking.ts` — the `EquipmentSvgKey` type and the `svg` field on `Equipment` (and the `svg:` values in `src/lib/fleet.ts`) are now unused by rendering. Leave them in place (removing them is a data-model change out of scope for this visual pass); they are harmless. Add a one-line comment above `EquipmentSvgKey` in `booking.ts`: `// Retained for data compatibility; no longer rendered (photos replaced SVG marks).`
+Expected: matches ONLY in `src/components/booking/step-equipment.tsx` (the out-of-scope booking modal renders `EquipmentSvg` for its selected-equipment thumbnail). Because that usage remains, **keep `src/components/equipment/equipment-svg.tsx` and the `EquipmentSvgKey` type as-is** — do NOT delete the file and do NOT add a "no longer rendered" comment (the type is still actively rendered by the modal). The homepage goal (no cartoon SVGs on the homepage) is already met by Tasks 3 & 4. No code change in this step.
 
 - [ ] **Step 3: Verify lint + build after deletion**
 
@@ -721,9 +717,11 @@ Capture one full-page desktop screenshot at 1440px for the PR description.
 
 - [ ] **Step 7: Commit**
 
+Commit only the footer change (plus any small fixes the responsive sweep required). Use explicit paths — do NOT `git add -A` (avoids sweeping scratch/untracked files):
+
 ```bash
-git add -A
-git commit -m "chore(design): footer accent, retire cartoon SVGs, responsive & a11y sweep"
+git add src/components/layout/site-footer.tsx
+git commit -m "feat(footer): red top accent; homepage responsive & a11y sweep"
 ```
 
 ---
