@@ -33,7 +33,7 @@ export function Hero() {
         className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-[linear-gradient(0deg,var(--ink)_0%,rgba(14,23,38,0.55)_30%,transparent_100%)]"
       />
 
-      <div className="relative mx-auto flex min-h-[clamp(560px,80vh,780px)] max-w-site flex-col justify-center px-6 pt-16 pb-[150px]">
+      <div className="relative mx-auto flex min-h-[calc(100svh-116px)] max-w-site flex-col justify-center px-6 py-16">
         <Reveal as="div" immediate className="max-w-[720px]">
           <span className="eyebrow">Heavy Equipment Rental • Since 2004</span>
           <h1 className="mt-4 text-[clamp(42px,6.2vw,80px)] leading-[0.94] font-black tracking-[-0.035em]">

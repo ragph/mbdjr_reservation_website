@@ -40,14 +40,17 @@ export function Fleet() {
 
   return (
     <>
-      <SearchBar
-        onSearch={(cat, cls) => {
-          setCategory(cat);
-          setClassFilter(cls);
-          scrollToFleet();
-        }}
-        onAdvanced={scrollToFleet}
-      />
+      {/* Search console hidden for now — re-enable by removing the `hidden` wrapper. */}
+      <div className="hidden">
+        <SearchBar
+          onSearch={(cat, cls) => {
+            setCategory(cat);
+            setClassFilter(cls);
+            scrollToFleet();
+          }}
+          onAdvanced={scrollToFleet}
+        />
+      </div>
 
       <section id="fleet" className="scroll-mt-[116px] py-[72px]">
         <div className="mx-auto max-w-site px-6">
