@@ -26,7 +26,11 @@ const ITEMS: { icon: LucideIcon; title: string; desc: string }[] = [
 
 export function Trust() {
   return (
-    <section className="border-y border-line bg-mist py-14">
+    <section className="relative border-y border-line bg-steel py-14">
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-red to-transparent"
+      />
       <div className="mx-auto max-w-site px-6">
         <div className="grid grid-cols-1 gap-6 min-[560px]:grid-cols-2 min-[860px]:grid-cols-4">
           {ITEMS.map(({ icon: Icon, title, desc }, i) => (
@@ -35,8 +39,8 @@ export function Trust() {
               delay={i * 90}
               className="group flex flex-col items-center gap-2.5 text-center"
             >
-              <div className="flex size-[52px] items-center justify-center rounded-[14px] border border-line bg-white text-red transition-transform duration-300 ease-spring group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
-                <Icon className="size-6" strokeWidth={2} aria-hidden="true" />
+              <div className="flex size-[54px] items-center justify-center rounded-[14px] bg-ink text-white shadow-card ring-1 ring-ink/5 transition-transform duration-300 ease-spring group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+                <Icon className="size-6 text-red" strokeWidth={2.25} aria-hidden="true" />
               </div>
               <h4 className="font-display text-sm font-extrabold uppercase tracking-[0.03em] text-ink">
                 {title}
