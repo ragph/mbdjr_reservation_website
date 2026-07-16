@@ -490,7 +490,7 @@ In the "Reserve online" card, delete the entire trailing `<svg ...>...</svg>` bl
               />
               <span
                 aria-hidden="true"
-                className="absolute inset-0 -z-10 bg-[linear-gradient(120deg,var(--blue-700)_18%,rgba(30,90,168,0.72))]"
+                className="absolute inset-0 -z-10 bg-[linear-gradient(105deg,var(--blue-700)_0%,var(--blue-700)_48%,rgba(30,90,168,0.55)_74%,rgba(30,90,168,0.18)_100%)]"
               />
 ```
 
@@ -510,13 +510,20 @@ In the "Big projects" card, delete its trailing `<svg ...>...</svg>` block (line
               />
               <span
                 aria-hidden="true"
-                className="absolute inset-0 -z-10 bg-[linear-gradient(120deg,#0B1320_20%,rgba(28,43,66,0.78))]"
+                className="absolute inset-0 -z-10 bg-[linear-gradient(105deg,#0B1320_0%,#0B1320_48%,rgba(20,31,49,0.6)_74%,rgba(11,19,32,0.2)_100%)]"
               />
 ```
 
-- [ ] **Step 4: Ensure the card content stacks above the backdrop**
+- [ ] **Step 4: Make each card its own stacking context (REQUIRED for the photos to show)**
 
-The `CARD` constant (line 4) already has `relative` and `overflow-hidden`. Confirm the text nodes are not given a negative z-index. No change needed if you inserted the image/scrim as siblings with `-z-10`.
+Add `isolate` to the `CARD` constant (line 4). The card is `position: relative` with `z-index: auto`, so it is NOT its own stacking context — without `isolate`, the `-z-10` image and scrim paint *behind the card's own opaque gradient background* and are invisible. `isolate` (isolation: isolate) makes the card a stacking context so the `-z-10` layers sit correctly above the card background and below the in-flow text. Change:
+
+```
+const CARD =
+  "relative isolate flex h-full min-h-[190px] flex-col justify-center overflow-hidden rounded-[18px] p-[34px] text-white transition-transform duration-300 ease-spring hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0";
+```
+
+The card's existing `bg-[linear-gradient(...)]` stays as a fallback shown only if the image fails. Confirm the text nodes are not given a negative z-index (they must stay in-flow, above the `-z-10` layers).
 
 - [ ] **Step 5: Verify lint + build**
 
