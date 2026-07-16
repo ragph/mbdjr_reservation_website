@@ -29,32 +29,52 @@ quality) and "Technical/Spec-sheet" (distinctive but risks reading cold/niche).
 
 ## 3. Machinery Visuals — Real Fleet Photography
 
-The machine is the product. Real photography of MBD-JR's own fleet is the single biggest
-credibility lever. Because real photos take time to shoot, the design must be **photo-ready
-and phased**: it looks premium today with dignified placeholders and gets better the day
-real images land.
+The machine is the product. Real photography is the single biggest credibility lever, and
+**the imagery already exists** — 11 consistent, high-quality images are in `public/images/`
+(8 studio unit shots + 3 cinematic on-site scenes). No shoot is blocking this pass. The
+existing `equipment-svg.tsx` cartoon illustrations are **retired** from hero/fleet/promo
+slots (they may survive only as small supporting iconography if they read as branded, not
+clipart — otherwise retire entirely).
 
-### 3.1 Shot spec (one-page brief for the field team)
-Every machine must look like one family:
-- **Angle:** consistent 3/4 front, machine oriented "facing into" the page content.
-- **Framing:** subject fills ~80% of frame, centered.
-- **Backdrop:** ONE of — seamless light-grey/concrete studio backdrop, OR a clean on-site
-  environment. Pick one and hold it across the whole fleet. Do not mix.
-- **Lighting:** even, neutral, no harsh single-source shadows; avoid heavy color casts.
-- **Output:** high-res, consistent focal length; delivered so the design can apply its own
-  shadow/treatment.
+### 3.1 Delivered assets & naming convention (locked)
+Fleet unit shots live at `public/images/fleet/{id}.png`, where `{id}` is the fleet item id
+in `src/lib/fleet.ts`, so lookups are trivial (`/images/fleet/${equipment.id}.png`):
 
-### 3.2 Aspect ratios (locked — so real photos drop in with no reflow)
-- Hero framed plate: ~4:3
-- Fleet card image: 16:10
-- Promo card imagery: to be set per layout (see §5.5)
+| id | machine | file |
+|----|---------|------|
+| ex320  | CAT 320 Hydraulic Excavator     | `fleet/ex320.png`  |
+| wa320  | Komatsu WA320 Wheel Loader      | `fleet/wa320.png`  |
+| dt10   | Isuzu 10-Wheeler Dump Truck     | `fleet/dt10.png`   |
+| d6     | CAT D6 Bulldozer                | `fleet/d6.png`     |
+| rt25   | Tadano 25T Rough-Terrain Crane  | `fleet/rt25.png`   |
+| jcb3cx | JCB 3CX Backhoe Loader          | `fleet/jcb3cx.png` |
+| sv540  | Sakai SV540 Vibratory Roller    | `fleet/sv540.png`  |
+| mx6    | Transit Concrete Mixer 6m³      | `fleet/mx6.png`    |
 
-### 3.3 Placeholder policy
-Until real photos exist, use a **dignified "photo pending" plate** that matches the frame,
-aspect ratio, and brand (refined industrial treatment — NOT the current cartoon SVG). The
-existing `equipment-svg.tsx` illustrations are retired from hero/fleet/promo hero slots.
-(They may optionally survive as small supporting iconography only if they read as branded,
-not clipart — otherwise retire entirely.)
+Scene shots at `public/images/`:
+- `hero-excavator.png` — excavator + skyline at sunset, wide, **left negative space** sized
+  for the hero copy overlay.
+- `promo-booking.png` — engineer with a tablet beside a loader (illustrates "book online in
+  minutes") → the blue "Reserve online" promo card.
+- `promo-project.png` — excavator + dump truck + crane full-site scene → the dark "Need a
+  full project package?" promo card.
+
+The studio shots share one look already (consistent 3/4 angle, seamless light-grey backdrop,
+even lighting), so they read as one family with no re-shoot needed.
+
+### 3.2 Aspect ratios (locked — so any future re-shoots drop in with no reflow)
+- Hero framed plate: ~4:3 (studio) — note the site-scene `hero-excavator.png` is wide/16:9;
+  the hero treatment decides between the framed studio plate and the immersive scene (see §5.1).
+- Fleet card image: 16:10 — studio shots are wider than this, so `object-cover` + centered
+  focal point; verify no unit gets awkwardly cropped.
+- Promo card imagery: cover-fit behind the card content with a scrim for text legibility.
+
+### 3.3 Image handling notes (for the implementation plan)
+- Source PNGs are ~1.7–2.2 MB each. Serve via `next/image` (or convert to WebP/AVIF +
+  resize) so the premium look doesn't cost page weight. Do NOT ship 2 MB PNGs raw.
+- Every image needs meaningful `alt` text (machine name for fleet, descriptive for scenes).
+- Since real imagery exists, the "dignified placeholder" is now only a **fallback** for
+  future units added to `fleet.ts` without a photo — a refined frame plate, never clipart.
 
 ## 4. Site-wide Foundations
 
@@ -103,10 +123,14 @@ consistent, replacing the current near-uniform stacking.
 ## 5. Per-surface Treatments
 
 ### 5.1 Hero (`src/components/sections/hero.tsx`)
-Keep the two-column structure. Right plate holds the real hero machine on the shot-spec
-backdrop; keep the "READY TO DEPLOY" tag; refine the frame (inner border + proper elevation
-shadow). Tighten the stats row (subtle divider/treatment). Copy stays in spirit ("BUILD
-BIG. RENT SMARTER.").
+Keep the two-column structure and copy ("BUILD BIG. RENT SMARTER."). Two viable options for
+the right-hand art — decide during implementation, lean toward **(a)** to stay true to the
+Refined-Industrial "framed plate" concept:
+- **(a) Framed studio plate:** put `fleet/ex320.png` (excavator) in the existing framed
+  plate; keep the "READY TO DEPLOY" tag; refine the frame (inner border + elevation shadow).
+- **(b) Immersive scene:** use `hero-excavator.png` as a larger bleed image on the right (its
+  left negative space also allows a full-width variant with copy overlaid if we ever want it).
+Tighten the stats row (subtle divider/treatment) either way.
 
 ### 5.2 Search console (`src/components/sections/search-bar.tsx`)
 Already the strongest element — light touch only: placeholder-text contrast, refined field
@@ -126,8 +150,9 @@ tiles). Add thin dividers between the four items and a subtle top accent so it r
 deliberate trust bar.
 
 ### 5.5 Promos (`src/components/sections/promos.tsx`)
-Keep the blue + dark two-card layout. Replace the flat outline-truck graphic with real
-machinery photo or textured backing; sharpen CTA hierarchy ("Start a booking" /
+Keep the blue + dark two-card layout. Replace the flat outline-truck graphics with the scene
+photos as cover backdrops behind a color scrim (blue card → `promo-booking.png`; dark card →
+`promo-project.png`), keeping text legibility. Sharpen CTA hierarchy ("Start a booking" /
 "Request a project quote").
 
 ### 5.6 How It Works (`src/components/sections/how-it-works.tsx`)
