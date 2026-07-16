@@ -39,7 +39,7 @@ export function Trust() {
               delay={i * 90}
               className="group flex flex-col items-center gap-2.5 text-center"
             >
-              <div className="flex size-[54px] items-center justify-center rounded-[14px] bg-ink text-white shadow-card ring-1 ring-ink/5 transition-transform duration-300 ease-spring group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+              <div className="flex size-[54px] items-center justify-center rounded-[14px] bg-ink shadow-card ring-1 ring-ink/5 transition-transform duration-300 ease-spring group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
                 <Icon className="size-6 text-red" strokeWidth={2.25} aria-hidden="true" />
               </div>
               <h4 className="font-display text-sm font-extrabold uppercase tracking-[0.03em] text-ink">

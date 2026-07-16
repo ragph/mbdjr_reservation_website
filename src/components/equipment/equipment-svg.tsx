@@ -36,15 +36,3 @@ export function EquipmentSvg({ name, className }: EquipmentSvgProps) {
     />
   );
 }
-
-const HERO_EXCAVATOR = `<svg viewBox="0 0 520 340" role="img" aria-label="Hydraulic excavator illustration"><defs><linearGradient id="mbd-hero-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E6BC0"/><stop offset="1" stop-color="var(--blue)"/></linearGradient></defs><line x1="20" y1="300" x2="500" y2="300" stroke="var(--line-strong)" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/><rect x="120" y="255" width="230" height="46" rx="23" fill="var(--ink-800)"/><circle cx="150" cy="278" r="14" fill="var(--ink)"/><circle cx="150" cy="278" r="6" fill="#3A4A63"/><circle cx="320" cy="278" r="14" fill="var(--ink)"/><rect x="150" y="270" width="170" height="16" fill="var(--ink)"/><g fill="#2B3A55"><rect x="170" y="269" width="6" height="18"/><rect x="195" y="269" width="6" height="18"/><rect x="220" y="269" width="6" height="18"/><rect x="245" y="269" width="6" height="18"/><rect x="270" y="269" width="6" height="18"/><rect x="295" y="269" width="6" height="18"/></g><path d="M150 255 L150 220 Q150 210 160 210 L330 210 Q345 210 345 225 L345 255 Z" fill="url(#mbd-hero-body)"/><path d="M165 210 L175 168 Q177 160 186 160 L245 160 Q254 160 254 170 L254 210 Z" fill="var(--red)"/><rect x="185" y="172" width="55" height="30" rx="4" fill="#BFE0FF" opacity=".85"/><path d="M330 210 L345 210 L352 250 L330 255 Z" fill="var(--blue-700)"/><path d="M258 200 L360 120 L378 138 L286 220 Z" fill="url(#mbd-hero-body)"/><path d="M360 120 L430 175 L415 192 L346 138 Z" fill="#2E6BC0"/><path d="M425 170 Q460 178 458 210 L436 214 Q436 196 415 190 Z" fill="var(--red)"/><path d="M436 214 L458 210 L452 224 L440 224 Z" fill="var(--ink)"/><line x1="270" y1="205" x2="345" y2="150" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/></svg>`;
-
-/** Large hero excavator illustration (labelled for screen readers). */
-export function HeroExcavator({ className }: { className?: string }) {
-  return (
-    <span
-      className={cn("block [&>svg]:h-auto [&>svg]:w-full", className)}
-      dangerouslySetInnerHTML={{ __html: HERO_EXCAVATOR }}
-    />
-  );
-}
