@@ -25,7 +25,7 @@ export function Promos() {
               />
               <span
                 aria-hidden="true"
-                className="absolute inset-0 -z-10 bg-[linear-gradient(105deg,var(--blue-700)_0%,var(--blue-700)_48%,rgba(30,90,168,0.55)_74%,rgba(30,90,168,0.18)_100%)]"
+                className="absolute inset-0 -z-10 bg-[linear-gradient(105deg,var(--blue-700)_0%,var(--blue-700)_66%,rgba(30,90,168,0.6)_100%)] min-[860px]:bg-[linear-gradient(105deg,var(--blue-700)_0%,var(--blue-700)_48%,rgba(30,90,168,0.55)_74%,rgba(30,90,168,0.18)_100%)]"
               />
               <span className="font-display text-xs font-extrabold uppercase tracking-[0.16em] text-white/75">
                 Reserve Online
@@ -59,7 +59,7 @@ export function Promos() {
               />
               <span
                 aria-hidden="true"
-                className="absolute inset-0 -z-10 bg-[linear-gradient(105deg,#0B1320_0%,#0B1320_48%,rgba(20,31,49,0.6)_74%,rgba(11,19,32,0.2)_100%)]"
+                className="absolute inset-0 -z-10 bg-[linear-gradient(105deg,#0B1320_0%,#0B1320_66%,rgba(20,31,49,0.66)_100%)] min-[860px]:bg-[linear-gradient(105deg,#0B1320_0%,#0B1320_48%,rgba(20,31,49,0.6)_74%,rgba(11,19,32,0.2)_100%)]"
               />
               <span className="font-display text-xs font-extrabold uppercase tracking-[0.16em] text-white/75">
                 Big Projects
