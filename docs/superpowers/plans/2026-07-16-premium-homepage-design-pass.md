@@ -171,7 +171,9 @@ git commit -m "feat(design): add neutral, elevation, texture and spacing token f
 
 ## Task 2: Make scroll-reveal reliable (never leave content invisible)
 
-Current `Reveal` can leave a section stuck at `opacity: 0` if a fast/programmatic scroll skips the IntersectionObserver trigger. Add a failsafe timeout and make the observer more forgiving. This is the motion-bug fix from spec §4.4.
+Current `Reveal` can leave a section stuck at `opacity: 0` if a fast/programmatic scroll skips the IntersectionObserver trigger. Add a failsafe timeout and make the observer forgiving of elements the scroll already carried past the top. This is the motion-bug fix from spec §4.4.
+
+**IMPORTANT (lint):** The current `reveal.tsx` already fails `pnpm lint` with `react-hooks/set-state-in-effect` at line 52 — a *synchronous* `setVisible(true)` in the effect body. This task MUST leave `pnpm lint` passing clean. The code below therefore performs **no synchronous setState in the effect body**: every `setVisible` call happens inside a `setTimeout` or the IntersectionObserver callback (both async), which satisfies the rule. Do not reintroduce a bare `setVisible(...)` directly in the effect body.
 
 **Files:**
 - Modify: `src/components/ui/reveal.tsx`
@@ -182,7 +184,7 @@ Current `Reveal` can leave a section stuck at `opacity: 0` if a fast/programmati
 
 - [ ] **Step 1: Replace the observer effect with a hardened version**
 
-In `src/components/ui/reveal.tsx`, replace the entire `useEffect(() => { ... }, [immediate]);` block (lines 42-67) with:
+In `src/components/ui/reveal.tsx`, replace the entire `useEffect(() => { ... }, [immediate]);` block (lines 42-67) with the following. Note every `setVisible` is inside an async callback (timeout or observer) — this both fixes the reveal bug AND clears the pre-existing lint error:
 
 ```tsx
   useEffect(() => {
@@ -192,8 +194,10 @@ In `src/components/ui/reveal.tsx`, replace the entire `useEffect(() => { ... }, 
     const el = ref.current;
     if (!el) return;
 
-    // Failsafe: reveal no matter what after 1.2s, so a fast/programmatic
-    // scroll that skips the observer can never leave content stuck invisible.
+    // Failsafe: reveal after 1.2s no matter what, so a fast/programmatic
+    // scroll that outruns the observer can never leave content stuck at
+    // opacity 0. (setState in a timeout callback, not synchronously in the
+    // effect body — required by react-hooks/set-state-in-effect.)
     const failsafe = window.setTimeout(() => setVisible(true), 1200);
 
     const show = () => {
@@ -201,29 +205,29 @@ In `src/components/ui/reveal.tsx`, replace the entire `useEffect(() => { ... }, 
       window.clearTimeout(failsafe);
     };
 
-    // If IntersectionObserver is unavailable, just show the content.
+    // No IntersectionObserver (rare/legacy): reveal on the next tick.
+    // Scheduling via setTimeout (rather than a synchronous effect-body
+    // setState) keeps this render-safe and lint-clean.
     if (typeof IntersectionObserver === "undefined") {
-      show();
-      return () => window.clearTimeout(failsafe);
-    }
-
-    // If the element is already within (or above) the viewport on mount,
-    // reveal immediately — covers reloads scrolled partway down the page.
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) {
-      show();
-      return () => window.clearTimeout(failsafe);
+      const t = window.setTimeout(show, 0);
+      return () => {
+        window.clearTimeout(failsafe);
+        window.clearTimeout(t);
+      };
     }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        // Reveal when the element enters the viewport OR has already been
+        // scrolled past (its top is above the viewport) — the latter is the
+        // case a fast/programmatic scroll would otherwise skip, which is the
+        // exact bug this task fixes. IntersectionObserver delivers an initial
+        // async callback on observe(), so already-visible elements reveal too.
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
           show();
           observer.disconnect();
         }
       },
-      // Larger negative rootMargin was risky; trigger as soon as any part
-      // enters, so cards can't be scrolled past before they reveal.
       { threshold: 0, rootMargin: "0px 0px -5% 0px" },
     );
     observer.observe(el);
@@ -238,7 +242,7 @@ In `src/components/ui/reveal.tsx`, replace the entire `useEffect(() => { ... }, 
 - [ ] **Step 2: Verify lint + build**
 
 Run: `pnpm lint && pnpm build`
-Expected: clean.
+Expected: BOTH clean — `pnpm lint` now passes with zero errors (this task removes the pre-existing `reveal.tsx:52` error), and `pnpm build` compiles with no type errors.
 
 - [ ] **Step 3: Browser verification — fast scroll cannot hide content**
 
@@ -353,7 +357,7 @@ import { Reveal } from "@/components/ui/reveal";
 Replace the whole art-plate `<div className="relative overflow-hidden rounded-[18px] ...">` block (lines 78-91, the one containing the hatch overlay, the "Ready to Deploy" span, and `<HeroExcavator />`) with:
 
 ```tsx
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] border border-line bg-white shadow-float">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[18px] border border-line bg-white shadow-float">
             <div
               aria-hidden="true"
               className="tex-hazard pointer-events-none absolute inset-0 z-10 opacity-100"
@@ -373,6 +377,8 @@ Replace the whole art-plate `<div className="relative overflow-hidden rounded-[1
 ```
 
 Note: `tex-hazard` uses white stripes at 4% opacity — on the near-white studio image it stays barely-there, matching the "subtle" texture requirement. The `bg-white` shows only during load. `priority` because this is above the fold.
+
+**Critical — the `fill` image needs a sized parent.** The plate's `<Reveal>` wrapper (the `className="relative max-w-[520px] justify-self-center nav:justify-self-end"` element) is content-sized, so with the old inline SVG gone the plate has no width source and `aspect-[4/3]` collapses to height 0 (invisible image, console warns "has 'fill' and a height value of 0"). Add `w-full` to BOTH the wrapper and the plate div so the wrapper takes a definite width (100% of its grid column, capped at 520px) and the plate's aspect-ratio resolves. Wrapper becomes: `className="relative w-full max-w-[520px] justify-self-center nav:justify-self-end"`. The plate div already carries `w-full` above.
 
 - [ ] **Step 3: Verify lint + build**
 
