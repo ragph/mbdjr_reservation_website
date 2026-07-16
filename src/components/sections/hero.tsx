@@ -1,5 +1,5 @@
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { HeroExcavator } from "@/components/equipment/equipment-svg";
 import { Reveal } from "@/components/ui/reveal";
 
 const STATS = [
@@ -75,19 +75,22 @@ export function Hero() {
           delay={120}
           className="relative max-w-[520px] justify-self-center nav:justify-self-end"
         >
-          <div className="relative overflow-hidden rounded-[18px] border border-line bg-white p-[22px] shadow-[0_30px_60px_-30px_rgba(14,23,38,0.35)]">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] border border-line bg-white shadow-float">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 opacity-70"
-              style={{
-                background:
-                  "repeating-linear-gradient(45deg,rgba(228,39,43,.05) 0 12px,transparent 12px 24px)",
-              }}
+              className="tex-hazard pointer-events-none absolute inset-0 z-10 opacity-100"
             />
-            <span className="absolute left-4 top-4 z-10 rounded-md bg-ink px-3 py-[7px] font-display text-[11px] font-extrabold uppercase tracking-[0.1em] text-white">
+            <span className="absolute left-4 top-4 z-20 rounded-md bg-ink px-3 py-[7px] font-display text-[11px] font-extrabold uppercase tracking-[0.1em] text-white">
               Ready to <span className="text-red">Deploy</span>
             </span>
-            <HeroExcavator className="relative" />
+            <Image
+              src="/images/fleet/ex320.png"
+              alt="CAT 320 hydraulic excavator, ready to deploy"
+              fill
+              priority
+              sizes="(min-width:860px) 520px, 100vw"
+              className="object-cover object-center"
+            />
           </div>
         </Reveal>
       </div>
