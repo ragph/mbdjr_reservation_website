@@ -29,14 +29,19 @@ export function HowItWorks() {
           reserve first, confirm details after.
         </SectionHead>
 
-        <div className="grid grid-cols-1 gap-5 min-[860px]:grid-cols-3">
+        <div className="relative">
+          <span
+            aria-hidden="true"
+            className="absolute left-[16%] right-[16%] top-[54px] hidden border-t-2 border-dashed border-ink-700 min-[860px]:block"
+          />
+          <div className="grid grid-cols-1 gap-5 min-[860px]:grid-cols-3">
           {STEPS.map((step, i) => (
             <Reveal
               key={step.n}
               delay={i * 110}
               className="relative rounded-[12px] border border-ink-700 bg-ink-800 p-[26px]"
             >
-              <div className="font-display text-[44px] font-black leading-none text-red">
+              <div className="relative z-[1] font-display text-[44px] font-black leading-none text-red">
                 {step.n}
               </div>
               <h3 className="mb-2 mt-2.5 text-lg font-extrabold text-white">
@@ -50,6 +55,7 @@ export function HowItWorks() {
               )}
             </Reveal>
           ))}
+          </div>
         </div>
       </div>
     </section>
