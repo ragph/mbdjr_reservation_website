@@ -34,7 +34,7 @@ export function EquipmentCard({ equipment }: { equipment: Equipment }) {
           alt={equipment.name}
           fill
           sizes="(min-width:1080px) 25vw, (min-width:860px) 33vw, (min-width:560px) 50vw, 100vw"
-          className="object-cover object-center transition-transform duration-[400ms] ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          className="object-cover object-center"
         />
       </div>
 
