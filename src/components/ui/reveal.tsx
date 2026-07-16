@@ -46,24 +46,48 @@ export function Reveal({
     const el = ref.current;
     if (!el) return;
 
-    // Fail safe: if IntersectionObserver is unavailable, just show the content
-    // rather than leaving it stuck at opacity 0.
-    if (typeof IntersectionObserver === "undefined") {
+    // Failsafe: reveal after 1.2s no matter what, so a fast/programmatic
+    // scroll that outruns the observer can never leave content stuck at
+    // opacity 0. (setState in a timeout callback, not synchronously in the
+    // effect body — required by react-hooks/set-state-in-effect.)
+    const failsafe = window.setTimeout(() => setVisible(true), 1200);
+
+    const show = () => {
       setVisible(true);
-      return;
+      window.clearTimeout(failsafe);
+    };
+
+    // No IntersectionObserver (rare/legacy): reveal on the next tick.
+    // Scheduling via setTimeout (rather than a synchronous effect-body
+    // setState) keeps this render-safe and lint-clean.
+    if (typeof IntersectionObserver === "undefined") {
+      const t = window.setTimeout(show, 0);
+      return () => {
+        window.clearTimeout(failsafe);
+        window.clearTimeout(t);
+      };
     }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
+        // Reveal when the element enters the viewport OR has already been
+        // scrolled past (its top is above the viewport) — the latter is the
+        // case a fast/programmatic scroll would otherwise skip, which is the
+        // exact bug this task fixes. IntersectionObserver delivers an initial
+        // async callback on observe(), so already-visible elements reveal too.
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+          show();
           observer.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0, rootMargin: "0px 0px -5% 0px" },
     );
     observer.observe(el);
-    return () => observer.disconnect();
+
+    return () => {
+      window.clearTimeout(failsafe);
+      observer.disconnect();
+    };
   }, [immediate]);
 
   if (immediate) {
