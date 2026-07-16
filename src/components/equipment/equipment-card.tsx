@@ -1,16 +1,16 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { formatPHP } from "@/lib/rental";
 import type { Equipment } from "@/types/booking";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { EquipmentSvg } from "@/components/equipment/equipment-svg";
 import { BookingButton } from "@/components/booking/booking-button";
 
 export function EquipmentCard({ equipment }: { equipment: Equipment }) {
   const limited = equipment.availability === "Limited";
 
   return (
-    <Card className="group flex h-full flex-col gap-0 overflow-hidden rounded-[12px] border-line p-0 shadow-none transition-[transform,box-shadow,border-color] duration-[250ms] ease-spring hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_18px_40px_-22px_rgba(14,23,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+    <Card className="group flex h-full flex-col gap-0 overflow-hidden rounded-[12px] border-line p-0 shadow-none transition-[transform,box-shadow,border-color] duration-[250ms] ease-spring hover:-translate-y-1 hover:border-line-strong shadow-card hover:shadow-card-hover motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       {/* Thumb */}
       <div className="relative aspect-[16/11] overflow-hidden bg-[linear-gradient(180deg,#F7F9FC,#EDF1F6)]">
         <Badge className="absolute left-2.5 top-2.5 z-10 rounded-[5px] bg-ink px-2.5 py-1 font-display text-[10px] font-extrabold uppercase tracking-[0.08em] text-white">
@@ -29,7 +29,13 @@ export function EquipmentCard({ equipment }: { equipment: Equipment }) {
           />
           {equipment.availability}
         </Badge>
-        <EquipmentSvg name={equipment.svg} className="absolute inset-0" />
+        <Image
+          src={`/images/fleet/${equipment.id}.png`}
+          alt={equipment.name}
+          fill
+          sizes="(min-width:1080px) 25vw, (min-width:860px) 33vw, (min-width:560px) 50vw, 100vw"
+          className="object-cover object-center transition-transform duration-500 ease-standard group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+        />
       </div>
 
       {/* Body */}
