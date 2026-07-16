@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CalendarPlus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PRIMARY_NAV, SCROLL_SPY_IDS } from "@/lib/site";
 import { BrandLogo } from "@/components/layout/brand-logo";
@@ -55,13 +56,19 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="ml-auto flex items-center gap-3">
+        <div className="ml-auto flex items-center gap-2.5">
+          {/* Desktop: full CTA. Mobile: compact CTA (the slide-out menu also
+              carries a full Request Booking button). */}
           <BookingButton
             variant="red"
             size="brand"
             className="hidden nav:inline-flex"
           >
             Request Booking
+          </BookingButton>
+          <BookingButton variant="red" size="brandSm" className="nav:hidden">
+            <CalendarPlus className="size-4" />
+            Book
           </BookingButton>
           <MobileNav />
         </div>

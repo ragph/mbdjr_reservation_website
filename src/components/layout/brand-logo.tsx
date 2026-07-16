@@ -23,13 +23,13 @@ export function BrandLogo({
       <span
         className={cn(
           "mt-[3px] font-display text-[9px] font-extrabold tracking-[0.22em]",
-          isHeader ? "text-blue" : "text-[#7fa8dc]",
+          isHeader ? "hidden text-blue min-[480px]:block" : "text-[#7fa8dc]",
         )}
       >
         {COMPANY.tagline}
       </span>
       {isHeader && (
-        <span className="mt-[2px] font-display text-[8px] font-bold tracking-[0.28em] text-red">
+        <span className="mt-[2px] hidden font-display text-[8px] font-bold tracking-[0.28em] text-red min-[480px]:block">
           {COMPANY.established}
         </span>
       )}
