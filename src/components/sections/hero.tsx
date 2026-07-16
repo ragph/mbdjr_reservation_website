@@ -10,38 +10,38 @@ const STATS = [
 
 export function Hero() {
   return (
-    <section
-      className="relative overflow-hidden border-b border-line"
-      style={{
-        background:
-          "radial-gradient(1200px 600px at 78% -10%, rgba(30,90,168,.10), transparent 60%), linear-gradient(180deg,#fff 0%,var(--mist) 100%)",
-      }}
-    >
-      {/* faint engineering grid overlay */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-50"
-        style={{
-          backgroundImage:
-            "linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px)",
-          backgroundSize: "44px 44px",
-          maskImage:
-            "linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)",
-          WebkitMaskImage:
-            "linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)",
-        }}
+    <section className="relative isolate overflow-hidden bg-ink text-white">
+      {/* Full-bleed machine photo */}
+      <Image
+        src="/images/hero-excavator.png"
+        alt="Hydraulic excavator on a construction site at sunset"
+        fill
+        priority
+        sizes="100vw"
+        className="-z-20 object-cover object-[72%_50%]"
       />
 
-      <div className="relative mx-auto grid max-w-site grid-cols-1 items-center gap-6 px-6 pt-14 pb-[120px] nav:grid-cols-[1.05fr_0.95fr]">
-        {/* Copy */}
-        <Reveal as="div" immediate>
+      {/* Legibility scrim — dark on the left for the copy, clearing toward the
+          machine on the right; heavier on mobile where copy spans full width. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(9,14,24,0.94)_0%,rgba(9,14,24,0.82)_45%,rgba(9,14,24,0.5)_72%,rgba(9,14,24,0.2)_100%)] min-[860px]:bg-[linear-gradient(90deg,rgba(9,14,24,0.92)_0%,rgba(9,14,24,0.7)_38%,rgba(9,14,24,0.32)_62%,rgba(9,14,24,0.06)_100%)]"
+      />
+      {/* Bottom vignette so the dark search console reads as part of the scene. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-[linear-gradient(0deg,var(--ink)_0%,rgba(14,23,38,0.55)_30%,transparent_100%)]"
+      />
+
+      <div className="relative mx-auto flex min-h-[clamp(560px,80vh,780px)] max-w-site flex-col justify-center px-6 pt-16 pb-[150px]">
+        <Reveal as="div" immediate className="max-w-[720px]">
           <span className="eyebrow">Heavy Equipment Rental • Since 2004</span>
-          <h1 className="mt-4 text-[clamp(40px,6vw,72px)] leading-[0.96] font-black tracking-[-0.03em]">
+          <h1 className="mt-4 text-[clamp(42px,6.2vw,80px)] leading-[0.94] font-black tracking-[-0.035em]">
             BUILD BIG.
             <br />
             <span className="text-red">RENT SMARTER.</span>
           </h1>
-          <p className="my-[18px] max-w-[460px] text-[17px] text-muted-ink">
+          <p className="my-[22px] max-w-[500px] text-[17px] leading-[1.55] text-white/80">
             Reserve excavators, loaders, dump trucks and cranes from MBD-JR&apos;s
             maintained fleet — booked by the day, week or project, and delivered
             straight to your site.
@@ -50,47 +50,21 @@ export function Hero() {
             <Button asChild variant="red" size="brand">
               <a href="#fleet">Browse the fleet</a>
             </Button>
-            <Button asChild variant="brandGhost" size="brand">
+            <Button asChild variant="brandGhostDark" size="brand">
               <a href="#how">How booking works</a>
             </Button>
           </div>
-          <div className="mt-[34px] flex flex-wrap gap-7">
+          <div className="mt-[38px] flex flex-wrap gap-x-10 gap-y-5">
             {STATS.map((s) => (
               <div key={s.l}>
-                <div className="font-display text-[26px] leading-none font-black text-ink">
+                <div className="font-display text-[28px] leading-none font-black text-white">
                   {s.n}
                 </div>
-                <div className="mt-1 text-xs uppercase tracking-[0.08em] text-muted-ink">
+                <div className="mt-1.5 text-xs uppercase tracking-[0.08em] text-white/55">
                   {s.l}
                 </div>
               </div>
             ))}
-          </div>
-        </Reveal>
-
-        {/* Art plate */}
-        <Reveal
-          as="div"
-          immediate
-          delay={120}
-          className="relative w-full max-w-[520px] justify-self-center nav:justify-self-end"
-        >
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[18px] border border-line bg-white shadow-float">
-            <div
-              aria-hidden="true"
-              className="tex-hazard pointer-events-none absolute inset-0 z-10 opacity-100"
-            />
-            <span className="absolute left-4 top-4 z-20 rounded-md bg-ink px-3 py-[7px] font-display text-[11px] font-extrabold uppercase tracking-[0.1em] text-white">
-              Ready to <span className="text-red">Deploy</span>
-            </span>
-            <Image
-              src="/images/fleet/ex320.png"
-              alt="CAT 320 hydraulic excavator, ready to deploy"
-              fill
-              priority
-              sizes="(min-width:860px) 520px, 100vw"
-              className="object-cover object-center"
-            />
           </div>
         </Reveal>
       </div>
