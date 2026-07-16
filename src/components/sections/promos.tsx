@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { BookingButton } from "@/components/booking/booking-button";
 import { Reveal } from "@/components/ui/reveal";
 
@@ -14,6 +16,17 @@ export function Promos() {
             <div
               className={`${CARD} bg-[linear-gradient(120deg,var(--blue-700),var(--blue))]`}
             >
+              <Image
+                src="/images/promo-booking.png"
+                alt=""
+                fill
+                sizes="(min-width:860px) 50vw, 100vw"
+                className="-z-10 object-cover object-center"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 -z-10 bg-[linear-gradient(120deg,var(--blue-700)_18%,rgba(30,90,168,0.72))]"
+              />
               <span className="font-display text-xs font-extrabold uppercase tracking-[0.16em] text-white/75">
                 Reserve Online
               </span>
@@ -29,19 +42,6 @@ export function Promos() {
                   Start a booking
                 </BookingButton>
               </div>
-              <svg
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-2.5 -right-2.5 h-40 w-[220px] opacity-[0.16]"
-                viewBox="0 0 220 160"
-                fill="none"
-                stroke="#fff"
-                strokeWidth={6}
-              >
-                <rect x="30" y="60" width="120" height="60" rx="8" />
-                <circle cx="60" cy="128" r="14" />
-                <circle cx="130" cy="128" r="14" />
-                <path d="M150 90 L190 90 L200 118 L150 118 Z" />
-              </svg>
             </div>
           </Reveal>
 
@@ -50,6 +50,17 @@ export function Promos() {
             <div
               className={`${CARD} bg-[linear-gradient(120deg,#0B1320,var(--ink-700))]`}
             >
+              <Image
+                src="/images/promo-project.png"
+                alt=""
+                fill
+                sizes="(min-width:860px) 50vw, 100vw"
+                className="-z-10 object-cover object-center"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 -z-10 bg-[linear-gradient(120deg,#0B1320_20%,rgba(28,43,66,0.78))]"
+              />
               <span className="font-display text-xs font-extrabold uppercase tracking-[0.16em] text-white/75">
                 Big Projects
               </span>
@@ -65,18 +76,6 @@ export function Promos() {
                   Request a project quote
                 </BookingButton>
               </div>
-              <svg
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-2.5 -right-2.5 h-40 w-[220px] opacity-[0.16]"
-                viewBox="0 0 220 160"
-                fill="none"
-                stroke="#fff"
-                strokeWidth={6}
-              >
-                <path d="M20 130 L20 70 L70 70 L70 40 L120 40 L120 130" />
-                <path d="M120 130 L120 60 L200 60 L200 130" />
-                <line x1="10" y1="130" x2="210" y2="130" />
-              </svg>
             </div>
           </Reveal>
         </div>
