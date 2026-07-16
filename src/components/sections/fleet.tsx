@@ -73,7 +73,7 @@ export function Fleet() {
                 <TabsTrigger
                   key={tab}
                   value={tab}
-                  className="rounded-full border border-line-strong bg-white px-4 py-2.5 font-display text-[12.5px] font-bold uppercase tracking-[0.05em] text-muted-ink shadow-none transition-colors hover:border-blue hover:text-blue data-[state=active]:border-red data-[state=active]:bg-red data-[state=active]:text-white data-[state=active]:shadow-[0_6px_16px_-8px_rgba(228,39,43,0.6)]"
+                  className="rounded-full border border-line-strong bg-white px-4 py-2.5 font-display text-[12.5px] font-bold uppercase tracking-[0.05em] text-muted-ink shadow-none transition-colors hover:border-blue hover:text-blue data-[state=active]:border-red! data-[state=active]:bg-red! data-[state=active]:text-white! data-[state=active]:shadow-none!"
                 >
                   {tab}
                 </TabsTrigger>
