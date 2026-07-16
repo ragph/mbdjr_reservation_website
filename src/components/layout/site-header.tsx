@@ -56,7 +56,11 @@ export function SiteHeader() {
         </nav>
 
         <div className="ml-auto flex items-center gap-3">
-          <BookingButton variant="red" size="brand">
+          <BookingButton
+            variant="red"
+            size="brand"
+            className="hidden nav:inline-flex"
+          >
             Request Booking
           </BookingButton>
           <MobileNav />
