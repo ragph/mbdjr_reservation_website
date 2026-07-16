@@ -73,9 +73,9 @@ export function Hero() {
           as="div"
           immediate
           delay={120}
-          className="relative max-w-[520px] justify-self-center nav:justify-self-end"
+          className="relative w-full max-w-[520px] justify-self-center nav:justify-self-end"
         >
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] border border-line bg-white shadow-float">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[18px] border border-line bg-white shadow-float">
             <div
               aria-hidden="true"
               className="tex-hazard pointer-events-none absolute inset-0 z-10 opacity-100"
