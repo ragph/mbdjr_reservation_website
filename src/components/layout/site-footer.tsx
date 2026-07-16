@@ -13,7 +13,11 @@ import { BookingButton } from "@/components/booking/booking-button";
 
 export function SiteFooter() {
   return (
-    <footer id="contact" className="bg-ink pt-14 text-[#aeb8c6]">
+    <footer id="contact" className="relative bg-ink pt-14 text-[#aeb8c6]">
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-red to-transparent"
+      />
       <div className="mx-auto max-w-site px-6">
         <div className="grid grid-cols-1 gap-8 nav:grid-cols-[1.4fr_1fr_1.2fr_1fr]">
           {/* Brand + blurb + socials */}
