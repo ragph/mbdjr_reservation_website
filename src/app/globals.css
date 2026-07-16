@@ -1,26 +1,250 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
+/* ============================================================
+   MBD-JR design tokens — brand red (primary) + construction
+   blue (secondary/accent) + dark ink surfaces. Light-only,
+   faithful to reference/prototype.html.
+   ============================================================ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* --- brand primitives (verbatim from prototype) --- */
+  --red: #e4272b;
+  --red-600: #c61f23;
+  --red-050: #fdecec;
+  --blue: #1e5aa8;
+  --blue-700: #164a8c;
+  --blue-050: #eaf1fb;
+  --ink: #0e1726;
+  --ink-800: #141f31;
+  --ink-700: #1c2b42;
+  --paper: #ffffff;
+  --mist: #f5f7fa;
+  --mist-2: #eef2f7;
+  --line: #e2e7ee;
+  --line-strong: #cbd3de;
+  --text: #0f1621;
+  --muted: #5b6675;
+  --muted-2: #8b95a3;
+  --ok: #1f9d57;
+  --warn: #e08a17;
+
+  /* motion */
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* base radius (12px) */
+  --radius: 0.75rem;
+
+  /* --- shadcn semantic tokens mapped to brand --- */
+  --background: var(--paper);
+  --foreground: var(--text);
+  --card: var(--paper);
+  --card-foreground: var(--text);
+  --popover: var(--paper);
+  --popover-foreground: var(--text);
+
+  --primary: var(--red);
+  --primary-foreground: #ffffff;
+  --secondary: var(--blue);
+  --secondary-foreground: #ffffff;
+
+  --muted-color: var(--mist);
+  --muted-foreground: var(--muted);
+
+  --accent: var(--blue-050);
+  --accent-foreground: var(--blue-700);
+
+  --destructive: var(--red-600);
+  --destructive-foreground: #ffffff;
+
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--blue);
+
+  --chart-1: var(--red);
+  --chart-2: var(--blue);
+  --chart-3: var(--ink);
+  --chart-4: var(--ok);
+  --chart-5: var(--warn);
+
+  /* dark surfaces (utility bar / footer / how-it-works / booking) */
+  --sidebar: var(--ink);
+  --sidebar-foreground: #c4cddb;
+  --sidebar-primary: var(--red);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--ink-800);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: var(--ink-700);
+  --sidebar-ring: var(--blue);
 }
 
 @theme inline {
+  /* fonts (wired via next/font in layout.tsx) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
+
+  /* header collapses to the mobile burger at 860px (matches prototype) */
+  --breakpoint-nav: 53.75rem;
+
+  /* shared content container width (edit here to rescale the whole site) */
+  --container-site: 87.5rem; /* 1400px */
+
+  /* semantic colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted-color);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* direct brand-palette utilities (bg-ink, text-blue, border-line, …) */
+  --color-red: var(--red);
+  --color-red-600: var(--red-600);
+  --color-red-050: var(--red-050);
+  --color-blue: var(--blue);
+  --color-blue-700: var(--blue-700);
+  --color-blue-050: var(--blue-050);
+  --color-ink: var(--ink);
+  --color-ink-800: var(--ink-800);
+  --color-ink-700: var(--ink-700);
+  --color-mist: var(--mist);
+  --color-mist-2: var(--mist-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-muted-ink: var(--muted);
+  --color-muted-2: var(--muted-2);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+
+  /* radius scale (12px base) */
+  --radius-sm: calc(var(--radius) - 4px); /* 8px */
+  --radius-md: calc(var(--radius) - 2px); /* 10px */
+  --radius-lg: var(--radius); /* 12px */
+  --radius-xl: calc(var(--radius) + 6px); /* 18px */
+
+  /* spring / standard easing utilities */
+  --ease-spring: var(--spring);
+  --ease-standard: var(--ease-out-standard);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    /* Lenis manages smooth scrolling; native smooth is the reduced-motion fallback. */
+    scroll-padding-top: 116px; /* utility bar (40) + sticky header (76) */
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    letter-spacing: -0.01em;
+  }
+  /* brand focus ring — matches prototype's blue outline */
+  :focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* uppercase eyebrow / display-font label helper reused across sections */
+@layer components {
+  .eyebrow {
+    @apply font-display font-extrabold uppercase text-red;
+    letter-spacing: 0.16em;
+    font-size: 12px;
+  }
+
+  /* scroll-reveal: fade + lift, toggled by the <Reveal> component when a
+     below-the-fold element scrolls into view. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.6s var(--ease-standard),
+      transform 0.7s var(--ease-spring);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* on-load reveal for above-the-fold content (hero). Pure CSS so it plays on
+     first paint — no dependency on hydration, so the content can never sit
+     blank waiting for JS. <Reveal immediate> renders this. */
+  .reveal-load {
+    animation: reveal-rise 0.7s var(--ease-spring) both;
+  }
+}
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .reveal-load {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

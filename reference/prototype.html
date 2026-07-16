@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MBD-JR Civil Engineering Construction — Equipment Rental &amp; Booking</title>
+<meta name="description" content="Reserve heavy construction equipment from MBD-JR Civil Engineering Construction. Excavators, loaders, dump trucks, cranes and more — booked by rental period, delivered to your site." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --red:#E4272B; --red-600:#C61F23; --red-050:#FDECEC;
+    --blue:#1E5AA8; --blue-700:#164A8C; --blue-050:#EAF1FB;
+    --ink:#0E1726; --ink-800:#141F31; --ink-700:#1C2B42;
+    --paper:#FFFFFF; --mist:#F5F7FA; --mist-2:#EEF2F7;
+    --line:#E2E7EE; --line-strong:#CBD3DE;
+    --text:#0F1621; --muted:#5B6675; --muted-2:#8B95A3;
+    --ok:#1F9D57; --warn:#E08A17;
+    --shadow: 0 1px 0 rgba(15,22,33,.03);
+    --r:12px; --r-sm:8px; --r-lg:18px;
+    --spring: cubic-bezier(.34,1.56,.64,1);
+    --ease: cubic-bezier(.4,0,.2,1);
+    --maxw:1200px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--paper); color:var(--text);
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4,.display{font-family:"Archivo",sans-serif;letter-spacing:-.01em;margin:0}
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block;max-width:100%}
+  button{font-family:inherit;cursor:pointer;border:0;background:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{font-family:"Archivo";font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:12px;color:var(--red)}
+  .muted{color:var(--muted)}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:"Archivo";font-weight:800;
+    font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:13px 20px;border-radius:var(--r-sm);
+    transition:transform .18s var(--spring), background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);}
+  .btn:active{transform:translateY(1px)}
+  .btn--red{background:var(--red);color:#fff}
+  .btn--red:hover{background:var(--red-600)}
+  .btn--blue{background:var(--blue);color:#fff}
+  .btn--blue:hover{background:var(--blue-700)}
+  .btn--ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line-strong)}
+  .btn--ghost:hover{border-color:var(--blue);color:var(--blue)}
+  .btn--ghost-dark{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+  .btn--ghost-dark:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+  .btn--sm{padding:9px 14px;font-size:12px}
+  .btn--block{width:100%;justify-content:center}
+
+  /* ---------- utility bar ---------- */
+  .util{background:var(--ink);color:#C4CDDB;font-size:12.5px}
+  .util .wrap{display:flex;align-items:center;justify-content:space-between;height:40px}
+  .util-left{display:flex;gap:22px}
+  .util-left a{display:inline-flex;align-items:center;gap:7px;color:#C4CDDB;transition:color .2s}
+  .util-left a:hover{color:#fff}
+  .util-right{display:flex;align-items:center;gap:20px}
+  .util-nav{display:flex;gap:18px}
+  .util-nav a{color:#C4CDDB;transition:color .2s}
+  .util-nav a:hover{color:#fff}
+  .util-social{display:flex;gap:12px}
+  .util-social a{color:#9AA6B7;transition:color .2s}
+  .util-social a:hover{color:#fff}
+
+  /* ---------- header ---------- */
+  header.masthead{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+  .masthead .wrap{display:flex;align-items:center;gap:28px;height:76px}
+  .brand{display:flex;flex-direction:column;line-height:1;flex-shrink:0}
+  .brand .b-main{font-family:"Archivo";font-weight:900;font-size:30px;color:var(--red);letter-spacing:-.02em}
+  .brand .b-sub{font-family:"Archivo";font-weight:800;font-size:9px;letter-spacing:.22em;color:var(--blue);margin-top:3px}
+  .brand .b-est{font-family:"Archivo";font-weight:700;font-size:8px;letter-spacing:.28em;color:var(--red);margin-top:2px}
+  .mainnav{display:flex;gap:26px;margin-left:8px}
+  .mainnav a{font-family:"Archivo";font-weight:700;font-size:13.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);padding:6px 0;position:relative;transition:color .2s}
+  .mainnav a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:2.5px;background:var(--red);transition:right .25s var(--ease)}
+  .mainnav a:hover{color:var(--red)}
+  .mainnav a:hover::after,.mainnav a.active::after{right:0}
+  .mainnav a.active{color:var(--red)}
+  .masthead-cta{margin-left:auto;display:flex;align-items:center;gap:12px}
+  .burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:var(--r-sm);align-items:center;justify-content:center;color:var(--ink)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;background:
+      radial-gradient(1200px 600px at 78% -10%, rgba(30,90,168,.10), transparent 60%),
+      linear-gradient(180deg,#fff 0%,var(--mist) 100%);
+    overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero .grid-lines{position:absolute;inset:0;opacity:.5;pointer-events:none;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:44px 44px;mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;padding-top:56px;padding-bottom:120px}
+  .hero-copy h1{font-weight:900;font-size:clamp(40px,6vw,72px);line-height:.96;letter-spacing:-.03em;margin:16px 0 0}
+  .hero-copy h1 .accent{color:var(--red)}
+  .hero-copy h1 .stroke{color:var(--blue)}
+  .hero-sub{font-size:17px;color:var(--muted);max-width:460px;margin:18px 0 26px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
+  .hero-stats .stat .n{font-family:"Archivo";font-weight:900;font-size:26px;color:var(--ink);line-height:1}
+  .hero-stats .stat .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+  .hero-art{position:relative}
+  .hero-art .plate{background:linear-gradient(180deg,#fff,#fff);border:1px solid var(--line);border-radius:var(--r-lg);
+    box-shadow:0 30px 60px -30px rgba(14,23,38,.35);padding:22px;position:relative;overflow:hidden}
+  .hero-art .plate::before{content:"";position:absolute;inset:0;background:
+      repeating-linear-gradient(45deg,rgba(228,39,43,.05) 0 12px,transparent 12px 24px);opacity:.7}
+  .hero-badge{position:absolute;top:16px;left:16px;background:var(--ink);color:#fff;font-family:"Archivo";font-weight:800;
+    font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:6px;z-index:2}
+  .hero-badge b{color:var(--red)}
+
+  /* ---------- booking search bar ---------- */
+  .searchbar{margin-top:-72px;position:relative;z-index:5}
+  .searchbar .card{background:var(--ink);border-radius:var(--r-lg);padding:22px;box-shadow:0 24px 50px -24px rgba(14,23,38,.6);border:1px solid var(--ink-700)}
+  .searchbar .sb-head{display:flex;align-items:center;gap:10px;color:#fff;font-family:"Archivo";font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:13px;margin-bottom:14px}
+  .searchbar .sb-head .dot{width:8px;height:8px;border-radius:50%;background:var(--red)}
+  .sb-grid{display:grid;grid-template-columns:1.3fr 1.3fr 1fr 1fr auto;gap:12px;align-items:end}
+  .field label{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#93A0B4;font-weight:700;margin-bottom:6px}
+  .field select,.field input{width:100%;height:46px;border-radius:var(--r-sm);border:1px solid var(--ink-700);
+    background:var(--ink-800);color:#fff;padding:0 12px;font-family:inherit;font-size:14px;font-weight:600;transition:border-color .2s}
+  .field select:focus,.field input:focus{border-color:var(--blue);outline:none}
+  .field input::-webkit-calendar-picker-indicator{filter:invert(1) opacity(.6)}
+  .sb-search{height:46px}
+  .sb-adv{margin-top:12px;text-align:right}
+  .sb-adv button{color:#9AA6B7;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:color .2s}
+  .sb-adv button:hover{color:#fff}
+
+  /* ---------- section scaffolding ---------- */
+  section{padding:72px 0}
+  .sec-head{text-align:center;margin-bottom:36px}
+  .sec-head .rule{display:inline-flex;align-items:center;gap:12px;color:var(--red);margin-bottom:10px}
+  .sec-head .rule::before,.sec-head .rule::after{content:"";width:34px;height:2px;background:var(--red)}
+  .sec-head h2{font-weight:900;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;text-transform:uppercase}
+  .sec-head p{color:var(--muted);max-width:560px;margin:10px auto 0}
+
+  /* ---------- filter tabs ---------- */
+  .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+  .tab{font-family:"Archivo";font-weight:700;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;
+    padding:9px 16px;border-radius:999px;border:1px solid var(--line-strong);color:var(--muted);background:#fff;transition:all .2s var(--ease)}
+  .tab:hover{border-color:var(--blue);color:var(--blue)}
+  .tab.active{background:var(--red);border-color:var(--red);color:#fff}
+
+  /* ---------- fleet grid ---------- */
+  .fleet-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .card-eq{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .25s var(--spring), box-shadow .25s var(--ease), border-color .25s}
+  .card-eq:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(14,23,38,.45);border-color:var(--line-strong)}
+  .card-eq .thumb{position:relative;background:linear-gradient(180deg,#F7F9FC,#EDF1F6);aspect-ratio:16/11;overflow:hidden}
+  .card-eq .thumb svg{position:absolute;inset:0;width:100%;height:100%}
+  .card-eq .cat-badge{position:absolute;top:10px;left:10px;background:var(--ink);color:#fff;font-family:"Archivo";font-weight:800;
+    font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:5px;z-index:2}
+  .card-eq .avail{position:absolute;top:10px;right:10px;background:#fff;border:1px solid var(--line);border-radius:999px;
+    font-size:10.5px;font-weight:700;padding:4px 9px;display:inline-flex;align-items:center;gap:6px;z-index:2}
+  .card-eq .avail .d{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+  .card-eq .avail.low .d{background:var(--warn)}
+  .card-body{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .card-body h3{font-weight:800;font-size:16.5px;line-height:1.15}
+  .card-body .maker{font-size:12px;color:var(--muted-2);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+  .spec-row{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:11px;font-weight:700;color:var(--blue);background:var(--blue-050);border-radius:6px;padding:4px 8px;display:inline-flex;align-items:center;gap:5px}
+  .card-foot{display:flex;align-items:flex-end;justify-content:space-between;margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
+  .price .amt{font-family:"Archivo";font-weight:900;font-size:22px;color:var(--ink);line-height:1}
+  .price .per{font-size:11px;color:var(--muted);font-weight:600}
+  .card-actions{display:flex;gap:8px;padding:0 16px 16px}
+
+  .fleet-note{text-align:center;color:var(--muted-2);font-size:12.5px;margin-top:22px}
+
+  /* ---------- trust badges ---------- */
+  .trust{background:var(--mist);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .trust-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+  .trust-item .ic{width:52px;height:52px;border-radius:14px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--red)}
+  .trust-item h4{font-family:"Archivo";font-weight:800;font-size:14px;letter-spacing:.03em;text-transform:uppercase}
+  .trust-item p{font-size:13px;color:var(--muted);max-width:220px}
+
+  /* ---------- promo cards ---------- */
+  .promos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .promo{position:relative;border-radius:var(--r-lg);overflow:hidden;padding:34px;color:#fff;min-height:190px;display:flex;flex-direction:column;justify-content:center}
+  .promo.blue{background:linear-gradient(120deg,var(--blue-700),var(--blue))}
+  .promo.dark{background:linear-gradient(120deg,#0B1320,var(--ink-700))}
+  .promo .eyebrow{color:#fff;opacity:.75}
+  .promo h3{font-weight:900;font-size:24px;text-transform:uppercase;margin:8px 0 8px;max-width:340px;line-height:1.05}
+  .promo p{font-size:14px;opacity:.85;max-width:360px;margin-bottom:18px}
+  .promo .art{position:absolute;right:-10px;bottom:-10px;opacity:.16;width:220px;height:160px;pointer-events:none}
+
+  /* ---------- how it works ---------- */
+  .how{background:var(--ink);color:#fff}
+  .how .sec-head h2{color:#fff}
+  .how .sec-head p{color:#A7B2C2}
+  .how .sec-head .rule::before,.how .sec-head .rule::after{background:var(--red)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{background:var(--ink-800);border:1px solid var(--ink-700);border-radius:var(--r);padding:26px;position:relative}
+  .step .num{font-family:"Archivo";font-weight:900;font-size:44px;color:var(--red);line-height:1}
+  .step h3{font-weight:800;font-size:18px;margin:10px 0 8px}
+  .step p{color:#A7B2C2;font-size:14px}
+  .step .arrow{position:absolute;right:-14px;top:50%;transform:translateY(-50%);color:var(--red);z-index:2}
+  .step:last-child .arrow{display:none}
+
+  /* ---------- brand strip ---------- */
+  .brands{text-align:center}
+  .brands .lbl{font-family:"Archivo";font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--muted);margin-bottom:20px}
+  .brand-row{display:flex;gap:38px;align-items:center;justify-content:center;flex-wrap:wrap;opacity:.75}
+  .brand-row span{font-family:"Archivo";font-weight:800;font-size:18px;color:var(--muted);letter-spacing:.02em}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:#AEB8C6;padding:56px 0 0}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1fr;gap:32px}
+  footer .brand .b-main{color:#fff}
+  footer .brand .b-sub{color:#7FA8DC}
+  .foot-blurb{font-size:13.5px;color:#8B95A3;max-width:280px;margin:16px 0 18px}
+  .foot-social{display:flex;gap:12px}
+  .foot-social a{width:38px;height:38px;border:1px solid var(--ink-700);border-radius:9px;display:flex;align-items:center;justify-content:center;color:#AEB8C6;transition:all .2s}
+  .foot-social a:hover{border-color:var(--red);color:#fff}
+  .foot-col h4{font-family:"Archivo";font-weight:800;color:#fff;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px}
+  .foot-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .foot-col a{font-size:13.5px;transition:color .2s}
+  .foot-col a:hover{color:#fff}
+  .foot-contact li{display:flex;gap:10px;font-size:13.5px;margin-bottom:12px;color:#8B95A3}
+  .foot-contact li b{color:#fff;font-weight:600}
+  .hours-row{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid var(--ink-700)}
+  .hours-row b{color:#fff;font-weight:600}
+  .foot-bottom{border-top:1px solid var(--ink-700);margin-top:44px;padding:20px 0;font-size:12.5px;color:#7A8494}
+  .foot-bottom .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .foot-bottom a{color:#7A8494}
+  .foot-bottom a:hover{color:#fff}
+
+  /* ---------- modal / booking flow ---------- */
+  .modal-scrim{position:fixed;inset:0;background:rgba(8,13,22,.62);backdrop-filter:blur(3px);display:none;
+    align-items:flex-start;justify-content:center;z-index:200;padding:40px 16px;overflow:auto}
+  .modal-scrim.open{display:flex}
+  .modal{background:#fff;width:100%;max-width:560px;border-radius:var(--r-lg);overflow:hidden;
+    box-shadow:0 40px 90px -30px rgba(0,0,0,.6);animation:pop .3s var(--spring)}
+  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+  .modal-top{background:var(--ink);color:#fff;padding:18px 22px;display:flex;align-items:center;justify-content:space-between}
+  .modal-top .t-l{display:flex;flex-direction:column}
+  .modal-top .t-l .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:800;font-family:"Archivo"}
+  .modal-top .t-l .v{font-family:"Archivo";font-weight:800;font-size:18px;margin-top:2px}
+  .modal-close{width:38px;height:38px;border-radius:9px;color:#fff;border:1px solid var(--ink-700);display:flex;align-items:center;justify-content:center;transition:all .2s}
+  .modal-close:hover{background:var(--ink-800)}
+  .stepper{display:flex;padding:16px 22px 0;gap:8px}
+  .stepper .st{flex:1;height:5px;border-radius:3px;background:var(--line)}
+  .stepper .st.done{background:var(--blue)}
+  .stepper .st.cur{background:var(--red)}
+  .modal-body{padding:22px}
+  .pane{display:none}
+  .pane.active{display:block;animation:fade .25s var(--ease)}
+  @keyframes fade{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+  .pane h3{font-weight:800;font-size:18px;margin-bottom:4px}
+  .pane .hint{color:var(--muted);font-size:13px;margin-bottom:18px}
+  .sel-eq{display:flex;gap:14px;align-items:center;background:var(--mist);border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:18px}
+  .sel-eq .mini{width:74px;height:56px;border-radius:8px;overflow:hidden;background:#fff;border:1px solid var(--line);flex-shrink:0}
+  .sel-eq .mini svg{width:100%;height:100%}
+  .sel-eq .info .n{font-family:"Archivo";font-weight:800;font-size:15px}
+  .sel-eq .info .r{font-size:13px;color:var(--muted)}
+  .sel-eq .info .r b{color:var(--red);font-family:"Archivo"}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .form-grid .full{grid-column:1/-1}
+  .lbl{display:block;font-size:12px;font-weight:700;color:var(--ink);margin-bottom:6px}
+  .in{width:100%;height:46px;border:1.5px solid var(--line-strong);border-radius:var(--r-sm);padding:0 12px;font-family:inherit;font-size:14px;font-weight:500;transition:border-color .2s;background:#fff;color:var(--text)}
+  textarea.in{height:auto;padding:10px 12px;resize:vertical;min-height:70px;line-height:1.5}
+  .in:focus{border-color:var(--blue);outline:none}
+  .in.err{border-color:var(--red);background:var(--red-050)}
+  .err-msg{color:var(--red);font-size:12px;font-weight:600;margin-top:5px;display:none}
+  .err-msg.show{display:block}
+  .summary{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:6px}
+  .sum-row{display:flex;justify-content:space-between;padding:11px 14px;font-size:13.5px;border-bottom:1px solid var(--line)}
+  .sum-row .k{color:var(--muted)}
+  .sum-row .v{font-weight:700;text-align:right}
+  .sum-row.total{background:var(--ink);color:#fff}
+  .sum-row.total .k{color:#B9C3D2}
+  .sum-row.total .v{font-family:"Archivo";font-weight:900;font-size:18px;color:#fff}
+  .modal-foot{display:flex;gap:10px;padding:16px 22px;border-top:1px solid var(--line);background:var(--mist)}
+  .modal-foot .spacer{flex:1}
+  .success{text-align:center;padding:14px 8px}
+  .success .check{width:76px;height:76px;border-radius:50%;background:var(--blue-050);color:var(--ok);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+  .success h3{font-size:22px;margin-bottom:6px}
+  .success .ref{display:inline-block;font-family:"Archivo";font-weight:900;letter-spacing:.06em;background:var(--ink);color:#fff;padding:8px 16px;border-radius:8px;margin:12px 0}
+  .demo-note{font-size:12px;color:var(--muted-2);margin-top:10px}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1080px){
+    .fleet-grid{grid-template-columns:repeat(3,1fr)}
+    .sb-grid{grid-template-columns:1fr 1fr 1fr;gap:12px}
+    .sb-grid .sb-search{grid-column:1/-1}
+    .hero .wrap{grid-template-columns:1fr;padding-bottom:110px}
+    .hero-art{max-width:520px}
+  }
+  @media (max-width:860px){
+    .util-nav,.util-left a span{display:none}
+    .mainnav{display:none}
+    .burger{display:flex}
+    .trust-grid{grid-template-columns:1fr 1fr}
+    .promos,.steps,.foot-grid{grid-template-columns:1fr}
+    .step .arrow{display:none}
+    .fleet-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:560px){
+    .fleet-grid{grid-template-columns:1fr}
+    .sb-grid{grid-template-columns:1fr}
+    .form-grid{grid-template-columns:1fr}
+    .trust-grid{grid-template-columns:1fr}
+    .hero-copy h1{font-size:44px}
+    section{padding:52px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ UTILITY BAR ============ -->
+<div class="util">
+  <div class="wrap">
+    <div class="util-left">
+      <a href="tel:+6382000000"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>(082) 000-0000</span></a>
+      <a href="#contact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Equipment Yard, Davao City, PH</span></a>
+    </div>
+    <div class="util-right">
+      <nav class="util-nav">
+        <a href="#fleet">Fleet</a>
+        <a href="#rates">Rates</a>
+        <a href="#how">Booking</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="util-social" aria-label="Social links">
+        <a href="#" aria-label="Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.5-.45-5.18a2.62 2.62 0 0 0-1.85-1.85C19 4.5 12 4.5 12 4.5s-7 0-8.7.47A2.62 2.62 0 0 0 1.45 6.8C1 8.5 1 12 1 12s0 3.5.45 5.18a2.62 2.62 0 0 0 1.85 1.85C5 19.5 12 19.5 12 19.5s7 0 8.7-.47a2.62 2.62 0 0 0 1.85-1.85C23 15.5 23 12 23 12zM9.75 15.5v-7l6 3.5z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MASTHEAD ============ -->
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="MBD-JR Civil Engineering Construction, established 2004">
+      <span class="b-main">MBD-JR</span>
+      <span class="b-sub">CIVIL ENGINEERING CONSTRUCTION</span>
+      <span class="b-est">EST. 2004</span>
+    </a>
+    <nav class="mainnav" aria-label="Primary">
+      <a href="#top" class="active">Home</a>
+      <a href="#fleet">Fleet</a>
+      <a href="#categories">Categories</a>
+      <a href="#rates">Rates</a>
+      <a href="#how">How It Works</a>
+      <a href="#contact">About</a>
+    </nav>
+    <div class="masthead-cta">
+      <button class="btn btn--red" onclick="openBooking()">Request Booking</button>
+      <button class="burger" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<span id="top"></span>
+<section class="hero" style="padding-bottom:0">
+  <div class="grid-lines"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">Heavy Equipment Rental • Since 2004</span>
+      <h1>BUILD BIG.<br><span class="accent">RENT SMARTER.</span></h1>
+      <p class="hero-sub">Reserve excavators, loaders, dump trucks and cranes from MBD-JR's maintained fleet — booked by the day, week or project, and delivered straight to your site.</p>
+      <div class="hero-cta">
+        <a href="#fleet" class="btn btn--red">Browse the fleet</a>
+        <a href="#how" class="btn btn--ghost">How booking works</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="n">20+</div><div class="l">Years on site</div></div>
+        <div class="stat"><div class="n">60+</div><div class="l">Units in fleet</div></div>
+        <div class="stat"><div class="n">24/7</div><div class="l">Breakdown support</div></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="plate">
+        <span class="hero-badge">READY TO <b>DEPLOY</b></span>
+        <!-- Excavator hero illustration -->
+        <svg viewBox="0 0 520 340" role="img" aria-label="Hydraulic excavator illustration">
+          <defs>
+            <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2E6BC0"/><stop offset="1" stop-color="#1E5AA8"/>
+            </linearGradient>
+          </defs>
+          <!-- ground -->
+          <line x1="20" y1="300" x2="500" y2="300" stroke="#CBD3DE" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+          <!-- tracks -->
+          <rect x="120" y="255" width="230" height="46" rx="23" fill="#141F31"/>
+          <circle cx="150" cy="278" r="14" fill="#0E1726"/><circle cx="150" cy="278" r="6" fill="#3A4A63"/>
+          <circle cx="320" cy="278" r="14" fill="#0E1726"/>
+          <rect x="150" y="270" width="170" height="16" fill="#0E1726"/>
+          <g fill="#2B3A55"><rect x="170" y="269" width="6" height="18"/><rect x="195" y="269" width="6" height="18"/><rect x="220" y="269" width="6" height="18"/><rect x="245" y="269" width="6" height="18"/><rect x="270" y="269" width="6" height="18"/><rect x="295" y="269" width="6" height="18"/></g>
+          <!-- house/cab base -->
+          <path d="M150 255 L150 220 Q150 210 160 210 L330 210 Q345 210 345 225 L345 255 Z" fill="url(#body)"/>
+          <!-- cab -->
+          <path d="M165 210 L175 168 Q177 160 186 160 L245 160 Q254 160 254 170 L254 210 Z" fill="#E4272B"/>
+          <rect x="185" y="172" width="55" height="30" rx="4" fill="#BFE0FF" opacity=".85"/>
+          <!-- counterweight -->
+          <path d="M330 210 L345 210 L352 250 L330 255 Z" fill="#164A8C"/>
+          <!-- boom -->
+          <path d="M258 200 L360 120 L378 138 L286 220 Z" fill="url(#body)"/>
+          <!-- arm -->
+          <path d="M360 120 L430 175 L415 192 L346 138 Z" fill="#2E6BC0"/>
+          <!-- bucket -->
+          <path d="M425 170 Q460 178 458 210 L436 214 Q436 196 415 190 Z" fill="#E4272B"/>
+          <path d="M436 214 L458 210 L452 224 L440 224 Z" fill="#0E1726"/>
+          <!-- hydraulic lines -->
+          <line x1="270" y1="205" x2="345" y2="150" stroke="#0E1726" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING SEARCH BAR ============ -->
+<div class="wrap searchbar">
+  <div class="card">
+    <div class="sb-head"><span class="dot"></span> Find &amp; reserve your equipment</div>
+    <div class="sb-grid">
+      <div class="field">
+        <label for="f-cat">Category</label>
+        <select id="f-cat"><option value="">Any category</option></select>
+      </div>
+      <div class="field">
+        <label for="f-type">Class / Size</label>
+        <select id="f-type">
+          <option value="">Any class</option>
+          <option>Compact</option><option>Standard</option><option>Heavy</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-start">Pickup / Delivery</label>
+        <input type="date" id="f-start" />
+      </div>
+      <div class="field">
+        <label for="f-end">Return</label>
+        <input type="date" id="f-end" />
+      </div>
+      <button class="btn btn--red sb-search" onclick="applySearch()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Search
+      </button>
+    </div>
+    <div class="sb-adv"><button onclick="document.getElementById('fleet').scrollIntoView({behavior:'smooth'})">Advanced search <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button></div>
+  </div>
+</div>
+
+<!-- ============ FLEET ============ -->
+<section id="fleet">
+  <div class="wrap">
+    <div class="sec-head" id="categories">
+      <span class="rule">Our Fleet</span>
+      <h2>Reserve From Our Equipment</h2>
+      <p>Every unit is inspected, serviced and available with or without a certified operator. Filter by category, then book your rental window.</p>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="fleet-grid" id="fleetGrid"></div>
+    <p class="fleet-note">Daily rates are indicative and configurable — final quotes depend on rental period, operator, fuel and delivery distance. All bookings confirmed by our team within 1 business hour.</p>
+  </div>
+</section>
+
+<!-- ============ TRUST ============ -->
+<section class="trust" style="padding:56px 0">
+  <div class="wrap">
+    <div class="trust-grid">
+      <div class="trust-item">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+        <h4>Certified Operators</h4>
+        <p>Licensed, safety-trained operators available for every unit on request.</p>
+      </div>
+      <div class="trust-item">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <h4>Maintained Fleet</h4>
+        <p>Scheduled servicing and pre-dispatch inspection on every machine.</p>
+      </div>
+      <div class="trust-item">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <h4>Flexible Terms</h4>
+        <p>Daily, weekly, monthly and full project-based rental agreements.</p>
+      </div>
+      <div class="trust-item">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+        <h4>On-Site Support</h4>
+        <p>24/7 breakdown response keeps your project on schedule.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROMOS ============ -->
+<section id="rates">
+  <div class="wrap">
+    <div class="promos">
+      <div class="promo blue">
+        <span class="eyebrow">Reserve Online</span>
+        <h3>Book Equipment In Under 3 Minutes</h3>
+        <p>Pick your machine, choose your rental dates, and get a confirmed quote from our team — no phone tag required.</p>
+        <div><button class="btn btn--red" onclick="openBooking()">Start a booking</button></div>
+        <svg class="art" viewBox="0 0 220 160" fill="none" stroke="#fff" stroke-width="6"><rect x="30" y="60" width="120" height="60" rx="8"/><circle cx="60" cy="128" r="14"/><circle cx="130" cy="128" r="14"/><path d="M150 90 L190 90 L200 118 L150 118 Z"/></svg>
+      </div>
+      <div class="promo dark">
+        <span class="eyebrow">Big Projects</span>
+        <h3>Need A Full Project Package?</h3>
+        <p>Multiple machines, long-term hire and dedicated operators — get a tailored quote for your entire build.</p>
+        <div><button class="btn btn--ghost-dark" onclick="openBooking('__custom__')">Request a project quote</button></div>
+        <svg class="art" viewBox="0 0 220 160" fill="none" stroke="#fff" stroke-width="6"><path d="M20 130 L20 70 L70 70 L70 40 L120 40 L120 130"/><path d="M120 130 L120 60 L200 60 L200 130"/><line x1="10" y1="130" x2="210" y2="130"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="rule">Booking</span>
+      <h2>How It Works</h2>
+      <p>Three steps from browsing to boots-on-site. No paperwork upfront — reserve first, confirm details after.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Choose Equipment &amp; Dates</h3>
+        <p>Filter the fleet, select the machine you need, and set your pickup and return window.</p>
+        <span class="arrow"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Confirm Availability &amp; Rate</h3>
+        <p>We check the machine against your dates and send a confirmed quote within one business hour.</p>
+        <span class="arrow"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>We Deliver To Your Site</h3>
+        <p>Hauling, operator and support are arranged. The unit arrives ready to work on your schedule.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BRAND STRIP ============ -->
+<section class="brands" style="padding:48px 0;background:var(--mist);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="lbl">We operate &amp; maintain trusted machinery</div>
+    <div class="brand-row">
+      <span>CATERPILLAR</span><span>KOMATSU</span><span>ISUZU</span><span>JCB</span><span>TADANO</span><span>SAKAI</span><span>HITACHI</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand">
+          <span class="b-main">MBD-JR</span>
+          <span class="b-sub">CIVIL ENGINEERING CONSTRUCTION</span>
+        </div>
+        <p class="foot-blurb">More than equipment rental — your civil works partner since 2004. Reliable iron, certified crews, and support that keeps Philippine projects moving.</p>
+        <div class="foot-social">
+          <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.5-.45-5.18a2.62 2.62 0 0 0-1.85-1.85C19 4.5 12 4.5 12 4.5s-7 0-8.7.47A2.62 2.62 0 0 0 1.45 6.8C1 8.5 1 12 1 12s0 3.5.45 5.18a2.62 2.62 0 0 0 1.85 1.85C5 19.5 12 19.5 12 19.5s7 0 8.7-.47a2.62 2.62 0 0 0 1.85-1.85C23 15.5 23 12 23 12zM9.75 15.5v-7l6 3.5z"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#fleet">Full Fleet</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#rates">Rental Rates</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#" onclick="openBooking();return false;">Request Booking</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <ul class="foot-contact">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7FA8DC" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span><b>(082) 000-0000</b><br>Mon–Sat, 7:00 AM – 6:00 PM</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7FA8DC" stroke-width="2"><path d="M4 4h16v16H4z" fill="none"/><path d="M22 6l-10 7L2 6"/></svg><span><b>rentals@mbd-jr.ph</b></span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7FA8DC" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span><b>Equipment Yard</b><br>Davao City, Davao del Sur, PH</span></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Yard Hours</h4>
+        <div class="hours-row"><span>Mon – Fri</span><b>7:00 – 18:00</b></div>
+        <div class="hours-row"><span>Saturday</span><b>7:00 – 15:00</b></div>
+        <div class="hours-row"><span>Sunday</span><b>By appointment</b></div>
+        <div style="margin-top:16px"><button class="btn btn--red btn--sm btn--block" onclick="openBooking()">Reserve Now</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="wrap">
+      <span>© 2004–2026 MBD-JR Civil Engineering Construction. All rights reserved.</span>
+      <span><a href="#">Privacy Policy</a> &nbsp;•&nbsp; <a href="#">Rental Terms</a> &nbsp;•&nbsp; <a href="#">Safety</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ BOOKING MODAL ============ -->
+<div class="modal-scrim" id="scrim" role="dialog" aria-modal="true" aria-labelledby="modalTitleV">
+  <div class="modal" role="document">
+    <div class="modal-top">
+      <div class="t-l"><span class="k" id="modalTitleK">Reserve Equipment</span><span class="v" id="modalTitleV">New Booking Request</span></div>
+      <button class="modal-close" onclick="closeBooking()" aria-label="Close booking">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="stepper" id="stepper" aria-hidden="true">
+      <div class="st cur" data-s="1"></div><div class="st" data-s="2"></div><div class="st" data-s="3"></div>
+    </div>
+    <div class="modal-body">
+      <!-- STEP 1 -->
+      <div class="pane active" data-pane="1">
+        <h3>Equipment &amp; rental window</h3>
+        <p class="hint">Pick a machine and your dates. Availability is confirmed by our team.</p>
+        <div class="sel-eq" id="selEq"></div>
+        <div class="form-grid">
+          <div class="full">
+            <label class="lbl" for="m-machine">Equipment</label>
+            <select class="in" id="m-machine" onchange="syncSelected()"></select>
+          </div>
+          <div>
+            <label class="lbl" for="m-start">Pickup / delivery date</label>
+            <input class="in" type="date" id="m-start" onchange="recalc()" />
+            <div class="err-msg" id="e-start">Choose a start date.</div>
+          </div>
+          <div>
+            <label class="lbl" for="m-end">Return date</label>
+            <input class="in" type="date" id="m-end" onchange="recalc()" />
+            <div class="err-msg" id="e-end">Return must be after pickup.</div>
+          </div>
+          <div class="full">
+            <label class="lbl" for="m-op">Operator</label>
+            <select class="in" id="m-op">
+              <option value="With certified operator">With certified operator</option>
+              <option value="Bare rental (no operator)">Bare rental (no operator)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <!-- STEP 2 -->
+      <div class="pane" data-pane="2">
+        <h3>Where &amp; who</h3>
+        <p class="hint">Tell us the job site and who we should coordinate with.</p>
+        <div class="form-grid">
+          <div>
+            <label class="lbl" for="m-name">Contact name</label>
+            <input class="in" id="m-name" placeholder="Juan Dela Cruz" />
+            <div class="err-msg" id="e-name">Name is required.</div>
+          </div>
+          <div>
+            <label class="lbl" for="m-company">Company (optional)</label>
+            <input class="in" id="m-company" placeholder="ABC Builders Inc." />
+          </div>
+          <div>
+            <label class="lbl" for="m-phone">Mobile number</label>
+            <input class="in" id="m-phone" placeholder="09XX XXX XXXX" />
+            <div class="err-msg" id="e-phone">Enter a valid mobile number.</div>
+          </div>
+          <div>
+            <label class="lbl" for="m-email">Email</label>
+            <input class="in" id="m-email" placeholder="you@email.com" />
+            <div class="err-msg" id="e-email">Enter a valid email.</div>
+          </div>
+          <div class="full">
+            <label class="lbl" for="m-site">Delivery site / project location</label>
+            <input class="in" id="m-site" placeholder="Barangay, City / Municipality" />
+            <div class="err-msg" id="e-site">Where should we deliver?</div>
+          </div>
+          <div class="full">
+            <label class="lbl" for="m-notes">Notes (optional)</label>
+            <textarea class="in" id="m-notes" placeholder="Access constraints, additional units, target start time…"></textarea>
+          </div>
+        </div>
+      </div>
+      <!-- STEP 3 -->
+      <div class="pane" data-pane="3">
+        <h3>Review &amp; submit</h3>
+        <p class="hint">Confirm the details below — this sends a booking request, not a charge.</p>
+        <div class="summary" id="summary"></div>
+        <p class="demo-note">Estimated total is indicative. Final quote (fuel, delivery, operator, VAT) is confirmed by our team within 1 business hour.</p>
+      </div>
+      <!-- SUCCESS -->
+      <div class="pane" data-pane="4">
+        <div class="success">
+          <div class="check"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <h3>Booking request sent</h3>
+          <p class="hint" style="margin-bottom:0">Our rentals team will confirm availability and send your final quote shortly.</p>
+          <div class="ref" id="refNo">MBD-000000</div>
+          <p class="demo-note">Demo prototype — wire this step to your backend / booking API to persist the reservation and send confirmations.</p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot" id="modalFoot">
+      <button class="btn btn--ghost" id="backBtn" onclick="prevStep()" style="display:none">Back</button>
+      <div class="spacer"></div>
+      <button class="btn btn--red" id="nextBtn" onclick="nextStep()">Continue</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   MBD-JR — Fleet data + booking state machine (vanilla JS)
+   ============================================================ */
+
+// ---- Equipment SVG marks (duotone, brand-consistent) --------
+const SVG = {
+  excavator:`<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet"><rect x="70" y="150" width="140" height="26" rx="13" fill="#141F31"/><circle cx="90" cy="163" r="8" fill="#0E1726"/><circle cx="190" cy="163" r="8" fill="#0E1726"/><rect x="90" y="158" width="100" height="10" fill="#0E1726"/><path d="M90 150 L90 122 Q90 116 96 116 L200 116 Q210 116 210 126 L210 150 Z" fill="#1E5AA8"/><path d="M100 116 L108 88 Q109 82 116 82 L150 82 Q157 82 157 90 L157 116 Z" fill="#E4272B"/><rect x="112" y="90" width="34" height="18" rx="3" fill="#BFE0FF"/><path d="M198 116 L210 116 L214 145 L198 150 Z" fill="#164A8C"/><path d="M158 108 L232 66 L244 78 L176 122 Z" fill="#1E5AA8"/><path d="M232 66 L272 100 L260 112 L220 78 Z" fill="#2E6BC0"/><path d="M268 96 Q292 104 288 128 L272 130 Q272 114 258 110 Z" fill="#E4272B"/></svg>`,
+  loader:`<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet"><path d="M120 150 L120 118 Q120 108 132 108 L210 108 Q224 108 224 122 L224 150 Z" fill="#1E5AA8"/><path d="M150 108 L156 84 Q158 78 166 78 L200 78 Q208 78 208 86 L208 108 Z" fill="#E4272B"/><rect x="162" y="86" width="36" height="18" rx="3" fill="#BFE0FF"/><circle cx="150" cy="156" r="24" fill="#141F31"/><circle cx="150" cy="156" r="10" fill="#3A4A63"/><circle cx="212" cy="156" r="24" fill="#141F31"/><circle cx="212" cy="156" r="10" fill="#3A4A63"/><path d="M120 130 L70 130 L60 168 L60 150 Q60 140 72 138 L120 132 Z" fill="#164A8C"/><path d="M58 150 L58 174 L92 174 L92 168 Z" fill="#E4272B"/></svg>`,
+  dumptruck:`<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet"><path d="M40 152 L40 118 Q40 110 50 110 L86 110 L104 88 L128 88 L128 152 Z" fill="#1E5AA8"/><rect x="94" y="96" width="26" height="20" rx="3" fill="#BFE0FF"/><path d="M132 152 L132 96 L262 82 L262 152 Z" fill="#E4272B"/><path d="M132 96 L262 82 L262 96 L132 108 Z" fill="#C61F23"/><circle cx="90" cy="158" r="20" fill="#141F31"/><circle cx="90" cy="158" r="8" fill="#3A4A63"/><circle cx="200" cy="158" r="20" fill="#141F31"/><circle cx="200" cy="158" r="8" fill="#3A4A63"/><circle cx="238" cy="158" r="20" fill="#141F31"/><circle cx="238" cy="158" r="8" fill="#3A4A63"/></svg>`,
+  dozer:`<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet"><rect x="96" y="146" width="150" height="28" rx="14" fill="#141F31"/><circle cx="118" cy="160" r="9" fill="#0E1726"/><circle cx="224" cy="160" r="9" fill="#0E1726"/><rect x="118" y="154" width="106" height="12" fill="#0E1726"/><path d="M118 146 L118 116 Q118 108 128 108 L226 108 Q238 108 238 120 L238 146 Z" fill="#1E5AA8"/><path d="M150 108 L156 82 Q158 76 166 76 L206 76 Q214 76 214 84 L214 108 Z" fill="#E4272B"/><rect x="162" y="84" width="44" height="18" rx="3" fill="#BFE0FF"/><path d="M96 100 L84 100 L84 172 L96 172 Z" fill="#164A8C"/><path d="M78 96 L96 100 L96 176 L78 180 Z" fill="#E4272B"/><line x1="118" y1="130" x2="90" y2="120" stroke="#0E1726" stroke-width="5"/></svg>`,
+  crane:`<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet"><path d="M40 150 L40 126 Q40 118 50 118 L150 118 Q160 118 160 128 L160 150 Z" fill="#1E5AA8"/><path d="M52 118 L58 96 Q60 90 68 90 L96 90 Q104 90 104 98 L104 118 Z" fill="#E4272B"/><rect x="62" y="98" width="34" height="16" rx="3" fill="#BFE0FF"/><circle cx="70" cy="156" r="18" fill="#141F31"/><circle cx="130" cy="156" r="18" fill="#141F31"/><circle cx="70" cy="156" r="7" fill="#3A4A63"/><circle cx="130" cy="156" r="7" fill="#3A4A63"/><path d="M120 118 L250 44 L258 56 L128 130 Z" fill="#E4272B"/><g stroke="#164A8C" stroke-width="3"><line x1="130" y1="120" x2="250" y2="50"/><line x1="145" y1="110" x2="160" y2="128"/><line x1="175" y1="92" x2="190" y2="110"/><line x1="205" y1="74" x2="220" y2="92"/></g><line x1="252" y1="50" x2="252" y2="96" stroke="#0E1726" stroke-width="3"/><rect x="244" y="96" width="16" height="12" fill="#0E1726"/></svg>`,
+  backhoe:`<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet"><path d="M110 148 L110 116 Q110 108 122 108 L188 108 Q200 108 200 120 L200 148 Z" fill="#1E5AA8"/><path d="M138 108 L142 84 Q144 78 152 78 L182 78 Q190 78 190 86 L190 108 Z" fill="#E4272B"/><rect x="148" y="86" width="34" height="18" rx="3" fill="#BFE0FF"/><circle cx="132" cy="156" r="16" fill="#141F31"/><circle cx="132" cy="156" r="6" fill="#3A4A63"/><circle cx="190" cy="158" r="22" fill="#141F31"/><circle cx="190" cy="158" r="9" fill="#3A4A63"/><path d="M110 128 L74 128 L64 150 L64 136 Q64 130 74 130 L110 130 Z" fill="#164A8C"/><path d="M62 138 L62 158 L92 158 L92 152 Z" fill="#E4272B"/><path d="M198 116 L242 96 L248 106 L206 128 Z" fill="#2E6BC0"/><path d="M240 94 L264 118 L254 126 L232 102 Z" fill="#E4272B"/></svg>`,
+  roller:`<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet"><path d="M110 140 L110 112 Q110 104 122 104 L200 104 Q212 104 212 116 L212 140 Z" fill="#1E5AA8"/><path d="M140 104 L146 80 Q148 74 156 74 L192 74 Q200 74 200 82 L200 104 Z" fill="#E4272B"/><rect x="152" y="82" width="42" height="18" rx="3" fill="#BFE0FF"/><circle cx="86" cy="150" r="34" fill="#141F31"/><circle cx="86" cy="150" r="20" fill="#2B3A55"/><circle cx="220" cy="156" r="22" fill="#141F31"/><circle cx="220" cy="156" r="9" fill="#3A4A63"/><path d="M110 128 L86 128 L86 116 L110 120 Z" fill="#164A8C"/></svg>`,
+  mixer:`<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet"><path d="M34 150 L34 116 Q34 108 44 108 L80 108 L98 86 L122 86 L122 150 Z" fill="#1E5AA8"/><rect x="88" y="94" width="26" height="20" rx="3" fill="#BFE0FF"/><path d="M132 150 Q126 96 176 92 L246 100 Q262 128 240 150 Z" fill="#E4272B"/><path d="M150 104 L232 112 M142 122 L246 128 M150 140 L232 146" stroke="#C61F23" stroke-width="5" fill="none"/><circle cx="84" cy="158" r="18" fill="#141F31"/><circle cx="84" cy="158" r="7" fill="#3A4A63"/><circle cx="190" cy="160" r="18" fill="#141F31"/><circle cx="190" cy="160" r="7" fill="#3A4A63"/><circle cx="228" cy="160" r="18" fill="#141F31"/><circle cx="228" cy="160" r="7" fill="#3A4A63"/></svg>`
+};
+
+// ---- Fleet (indicative PHP daily rates, placeholder specs) ---
+const FLEET = [
+  {id:'ex320', cat:'Excavators', svg:'excavator', maker:'Caterpillar', name:'CAT 320 Hydraulic Excavator', class:'Standard', rate:18000, avail:'Available',
+    specs:['20 t op. weight','121 kW','1.2 m³ bucket']},
+  {id:'wa320', cat:'Loaders', svg:'loader', maker:'Komatsu', name:'Komatsu WA320 Wheel Loader', class:'Standard', rate:15000, avail:'Available',
+    specs:['2.8 m³ bucket','127 kW','14.6 t']},
+  {id:'dt10', cat:'Dump Trucks', svg:'dumptruck', maker:'Isuzu', name:'Isuzu 10-Wheeler Dump Truck', class:'Heavy', rate:9500, avail:'Available',
+    specs:['12 m³ bed','15 t payload','Euro 4']},
+  {id:'d6', cat:'Dozers', svg:'dozer', maker:'Caterpillar', name:'CAT D6 Bulldozer', class:'Heavy', rate:22000, avail:'Limited',
+    specs:['20 t','158 kW','SU blade']},
+  {id:'rt25', cat:'Cranes', svg:'crane', maker:'Tadano', name:'Tadano 25T Rough-Terrain Crane', class:'Heavy', rate:28000, avail:'Limited',
+    specs:['25 t lift','30.5 m boom','4×4×4']},
+  {id:'jcb3cx', cat:'Backhoes', svg:'backhoe', maker:'JCB', name:'JCB 3CX Backhoe Loader', class:'Compact', rate:11000, avail:'Available',
+    specs:['1.0 m³ loader','8 t','4-in-1 bucket']},
+  {id:'sv540', cat:'Compactors', svg:'roller', maker:'Sakai', name:'Sakai SV540 Vibratory Roller', class:'Standard', rate:8500, avail:'Available',
+    specs:['10 t drum','Soil compaction','Smooth drum']},
+  {id:'mx6', cat:'Mixers', svg:'mixer', maker:'Isuzu', name:'Transit Concrete Mixer 6m³', class:'Standard', rate:12000, avail:'Available',
+    specs:['6 m³ drum','Self-loading','Rear discharge']},
+];
+
+const CATS = ['All Equipment', ...[...new Set(FLEET.map(f=>f.cat))]];
+const peso = n => '₱'+n.toLocaleString('en-PH');
+
+// ---------- Render category dropdown + tabs + grid ----------
+const catSel = document.getElementById('f-cat');
+[...new Set(FLEET.map(f=>f.cat))].forEach(c=>{
+  const o=document.createElement('option'); o.value=c; o.textContent=c; catSel.appendChild(o);
+});
+
+let activeCat = 'All Equipment';
+const tabsEl = document.getElementById('tabs');
+CATS.forEach(c=>{
+  const b=document.createElement('button');
+  b.className='tab'+(c==='All Equipment'?' active':''); b.textContent=c;
+  b.onclick=()=>{activeCat=c;[...tabsEl.children].forEach(x=>x.classList.remove('active'));b.classList.add('active');renderGrid();};
+  tabsEl.appendChild(b);
+});
+
+function renderGrid(){
+  const grid=document.getElementById('fleetGrid');
+  const list = activeCat==='All Equipment' ? FLEET : FLEET.filter(f=>f.cat===activeCat);
+  grid.innerHTML = list.map(f=>`
+    <article class="card-eq">
+      <div class="thumb">
+        <span class="cat-badge">${f.cat}</span>
+        <span class="avail ${f.avail==='Limited'?'low':''}"><span class="d"></span>${f.avail}</span>
+        ${SVG[f.svg]}
+      </div>
+      <div class="card-body">
+        <div>
+          <h3>${f.name}</h3>
+          <div class="maker">${f.maker} • ${f.class}</div>
+        </div>
+        <div class="spec-row">${f.specs.map(s=>`<span class="chip">${s}</span>`).join('')}</div>
+        <div class="card-foot">
+          <div class="price"><span class="amt">${peso(f.rate)}</span> <span class="per">/ day</span></div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn--red btn--sm" style="flex:1;justify-content:center" onclick="openBooking('${f.id}')">Book now</button>
+        <button class="btn btn--ghost btn--sm" style="flex:1;justify-content:center" onclick="openBooking('${f.id}')">Details</button>
+      </div>
+    </article>`).join('');
+}
+renderGrid();
+
+function applySearch(){
+  const c=catSel.value;
+  if(c){activeCat=c;[...tabsEl.children].forEach(x=>x.classList.toggle('active',x.textContent===c));}
+  else{activeCat='All Equipment';[...tabsEl.children].forEach(x=>x.classList.toggle('active',x.textContent==='All Equipment'));}
+  renderGrid();
+  document.getElementById('fleet').scrollIntoView({behavior:'smooth'});
+}
+
+/* ============================================================
+   Booking modal state machine
+   ============================================================ */
+const scrim=document.getElementById('scrim');
+let step=1, selectedId=null, lastFocus=null;
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('f-start').min=today;
+document.getElementById('f-end').min=today;
+
+// populate machine select in modal
+const mSel=document.getElementById('m-machine');
+FLEET.forEach(f=>{const o=document.createElement('option');o.value=f.id;o.textContent=`${f.name} — ${peso(f.rate)}/day`;mSel.appendChild(o);});
+
+function openBooking(id){
+  lastFocus=document.activeElement;
+  step=1; selectedId = (id && id!=='__custom__') ? id : FLEET[0].id;
+  mSel.value=selectedId;
+  document.getElementById('modalTitleV').textContent = id==='__custom__' ? 'Project Quote Request' : 'New Booking Request';
+  // default dates
+  const s=document.getElementById('m-start'), e=document.getElementById('m-end');
+  s.min=today; e.min=today;
+  if(!s.value){s.value=today;}
+  if(!e.value){const d=new Date();d.setDate(d.getDate()+3);e.value=d.toISOString().split('T')[0];}
+  syncSelected(); recalc(); goStep(1);
+  scrim.classList.add('open');
+  document.body.style.overflow='hidden';
+  setTimeout(()=>document.getElementById('m-machine').focus(),50);
+}
+function closeBooking(){
+  scrim.classList.remove('open');
+  document.body.style.overflow='';
+  if(lastFocus)lastFocus.focus();
+}
+scrim.addEventListener('click',e=>{if(e.target===scrim)closeBooking();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&scrim.classList.contains('open'))closeBooking();});
+
+function syncSelected(){
+  selectedId=mSel.value;
+  const f=FLEET.find(x=>x.id===selectedId);
+  document.getElementById('selEq').innerHTML=`
+    <div class="mini">${SVG[f.svg]}</div>
+    <div class="info"><div class="n">${f.name}</div><div class="r">${f.maker} • ${f.class} • <b>${peso(f.rate)}/day</b></div></div>`;
+  recalc();
+}
+function rentalDays(){
+  const s=document.getElementById('m-start').value, e=document.getElementById('m-end').value;
+  if(!s||!e)return 0;
+  const d=(new Date(e)-new Date(s))/86400000;
+  return d>=0 ? d+1 : 0; // inclusive of pickup day
+}
+function recalc(){/* placeholder for live rate preview if needed later */}
+
+function goStep(n){
+  step=n;
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('active',+p.dataset.pane===n));
+  // stepper
+  document.querySelectorAll('#stepper .st').forEach(s=>{
+    const v=+s.dataset.s;
+    s.classList.toggle('done',v<n && n<4);
+    s.classList.toggle('cur',v===n && n<4);
+  });
+  document.getElementById('stepper').style.display = n>=4?'none':'flex';
+  const back=document.getElementById('backBtn'), next=document.getElementById('nextBtn'), foot=document.getElementById('modalFoot');
+  back.style.display = (n===1||n>=4)?'none':'inline-flex';
+  if(n===3){next.textContent='Confirm reservation'; next.className='btn btn--blue';}
+  else{next.textContent='Continue'; next.className='btn btn--red';}
+  if(n>=4){foot.style.display='flex'; back.style.display='none'; next.textContent='Done'; next.className='btn btn--red'; next.onclick=closeBooking;}
+  else{next.onclick=nextStep;}
+}
+function prevStep(){ if(step>1) goStep(step-1); }
+
+function validStep1(){
+  let ok=true;
+  const s=document.getElementById('m-start'), e=document.getElementById('m-end');
+  const eS=document.getElementById('e-start'), eE=document.getElementById('e-end');
+  eS.classList.toggle('show',!s.value); s.classList.toggle('err',!s.value); if(!s.value)ok=false;
+  const bad = !e.value || rentalDays()<1;
+  eE.classList.toggle('show',bad); e.classList.toggle('err',bad); if(bad)ok=false;
+  return ok;
+}
+function validStep2(){
+  let ok=true;
+  const checks=[
+    ['m-name','e-name',v=>v.trim().length>1],
+    ['m-phone','e-phone',v=>v.replace(/\D/g,'').length>=7],
+    ['m-email','e-email',v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)],
+    ['m-site','e-site',v=>v.trim().length>2],
+  ];
+  checks.forEach(([id,eid,fn])=>{
+    const el=document.getElementById(id), er=document.getElementById(eid);
+    const good=fn(el.value);
+    el.classList.toggle('err',!good); er.classList.toggle('show',!good);
+    if(!good)ok=false;
+  });
+  return ok;
+}
+function buildSummary(){
+  const f=FLEET.find(x=>x.id===selectedId);
+  const days=rentalDays();
+  const est=f.rate*days;
+  const s=document.getElementById('m-start').value, e=document.getElementById('m-end').value;
+  const rows=[
+    ['Equipment', f.name],
+    ['Operator', document.getElementById('m-op').value],
+    ['Rental period', `${s} → ${e}`],
+    ['Duration', `${days} day${days>1?'s':''}`],
+    ['Daily rate', `${peso(f.rate)}`],
+    ['Delivery site', document.getElementById('m-site').value||'—'],
+    ['Contact', `${document.getElementById('m-name').value||'—'}${document.getElementById('m-company').value?' · '+document.getElementById('m-company').value:''}`],
+  ];
+  document.getElementById('summary').innerHTML =
+    rows.map(([k,v])=>`<div class="sum-row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('')
+    + `<div class="sum-row total"><span class="k">Estimated total (excl. delivery, fuel, VAT)</span><span class="v">${peso(est)}</span></div>`;
+}
+function nextStep(){
+  if(step===1){ if(!validStep1())return; goStep(2); }
+  else if(step===2){ if(!validStep2())return; buildSummary(); goStep(3); }
+  else if(step===3){ submitBooking(); }
+}
+function submitBooking(){
+  const ref='MBD-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.floor(1000+Math.random()*9000);
+  document.getElementById('refNo').textContent=ref;
+  document.getElementById('modalTitleV').textContent='Request Received';
+  goStep(4);
+  /* Production: POST payload to your booking API here.
+     const payload = { equipment:selectedId, start, end, operator, contact:{...}, ref };
+     await fetch('/api/bookings',{method:'POST',body:JSON.stringify(payload)}); */
+}
+
+// clear field error on input
+document.querySelectorAll('.modal .in').forEach(el=>{
+  el.addEventListener('input',()=>{el.classList.remove('err');
+    const er=document.getElementById('e-'+el.id.replace('m-',''));
+    if(er)er.classList.remove('show');});
+});
+
+// nav active state on scroll
+const navLinks=[...document.querySelectorAll('.mainnav a')];
+const sections=['top','fleet','categories','rates','how','contact'];
+window.addEventListener('scroll',()=>{
+  let cur='top';
+  sections.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<140)cur=id;});
+  navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+},{passive:true});
+</script>
+</body>
+</html>
