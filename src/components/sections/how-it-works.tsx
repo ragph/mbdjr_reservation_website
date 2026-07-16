@@ -22,7 +22,7 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section id="how" className="scroll-mt-[116px] bg-ink py-[72px] text-white">
+    <section id="how" className="bg-ink py-[72px] text-white">
       <div className="mx-auto max-w-site px-6">
         <SectionHead eyebrow="Booking" title="How It Works" dark>
           Three steps from browsing to boots-on-site. No paperwork upfront —

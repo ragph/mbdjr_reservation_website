@@ -8,7 +8,7 @@ const CARD =
 
 export function Promos() {
   return (
-    <section id="rates" className="scroll-mt-[116px] py-[72px]">
+    <section id="rates" className="py-[72px]">
       <div className="mx-auto max-w-site px-6">
         <div className="grid grid-cols-1 gap-5 min-[860px]:grid-cols-2">
           {/* Reserve online */}

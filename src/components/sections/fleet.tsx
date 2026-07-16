@@ -52,7 +52,7 @@ export function Fleet() {
         />
       </div>
 
-      <section id="fleet" className="scroll-mt-[116px] py-[72px]">
+      <section id="fleet" className="py-[72px]">
         <div className="mx-auto max-w-site px-6">
           <SectionHead
             id="categories"
