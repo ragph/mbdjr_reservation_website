@@ -150,3 +150,68 @@ The form needs a thin Client wrapper:
 - Library replacement (§4).
 - Rewriting git history to purge PNG blobs (§4.3).
 - Any visual or copy change.
+
+## 8. Results (measured 2026-07-17)
+
+| | before | after |
+|---|---|---|
+| Initial JS (chunks referenced by `index.html`) | 1253.7 KB | 795.9 KB |
+| Booking libs in initial payload | zod, react-hook-form, date-fns, react-day-picker | none |
+| `public/` | 21 MB | 1.2 MB |
+
+Both rows measured via `pnpm measure:js` and `du -sh public`, both against a production
+build (`next build`, Turbopack). The "before" figures were re-derived independently for
+this report by building the pre-pass commit (`2b9a1b8`, before Task 1) in an isolated git
+worktree with the same measurement script — not copied from earlier task output — and they
+match what was reported at the start of this pass. `pnpm measure:js` on the current branch
+reports `PASS — no booking/validation libraries in the initial payload.`
+
+**Honest read of the JS number.** The reduction is real — 1253.7 → 795.9 KB, a 36.5% cut —
+and the booking/validation stack (zod, react-hook-form, date-fns, react-day-picker) is
+confirmed gone from the initial payload. But this is not the "evict the whole 583 KB chunk"
+story §2.1 first suggested, and per §6's own honesty criterion that's fine: the 583 KB
+chunk was partly shared code, so its disappearance doesn't equal an 583 KB reduction — the
+measured reduction is 457.8 KB. That's the number that counts.
+
+**What dominates the remaining ~796 KB.** Inspected the built chunks directly
+(`.next/static/chunks/*.js`, string-searched for library fingerprints) rather than
+guessing:
+
+- The two largest chunks, `3hm4udpnd6vck.js` (222 KB, contains a `react-dom` fingerprint)
+  and `0ok8nn7tsw3-9.js` (191 KB, contains a `Scheduler` fingerprint), are React/React-DOM
+  and Next.js framework runtime — together **~413 KB, over half the initial payload**. This
+  is baseline framework cost, not something this pass's deferrals could touch.
+- `0cz1d0mv5g_q7.js` (110 KB) is app/route code; no clear third-party fingerprint turned up
+  in a quick string search.
+- `3i1et07c1jkvd.js` (58 KB) fingerprints to Radix UI + Lenis.
+- `3-rfaxjt61-th.js` (55 KB) fingerprints to Lenis + Sonner + lucide-react icons — the same
+  chunk described in §2.1 as "lenis + sonner," now also carrying icons.
+
+So the remaining weight is mostly React/Next.js itself plus the UI primitives (Radix),
+smooth-scroll (Lenis), toasts (Sonner), and icons (lucide-react) that render on every page
+load — none of which this pass was scoped to touch.
+
+Verified by driving the app on the already-running dev server (`pnpm dev`, port 3001) via
+browser automation:
+
+1. **Hero parallax / fleet reveals** — scrolled the hero; the background image moved at a
+   different rate than the foreground content (parallax intact). Scrolled into the fleet
+   grid; all 8 cards rendered fully visible with no stuck/half-revealed state.
+2. **Booking dialog, both entry points, all 4 steps** — opened via a fleet card's "Book Now"
+   (equipment pre-filled: CAT 320 Hydraulic Excavator), completed Equipment & rental window
+   → Where & who → Review & submit → Confirm, got back a "Booking request sent" toast with
+   reference `MBD-260717-9647`. Separately opened via the header "Request Booking" button
+   and confirmed it opens correctly.
+3. **Details dialog hand-off** — opened a card's "Details" dialog, clicked "Book This
+   Machine," and it closed the details dialog and opened the booking dialog pre-filled with
+   the same equipment.
+4. **Contact form on scroll** — scrolled the form into view; it rendered as the live form
+   (not stuck on skeleton), with no layout jump against the CTA banner below it. Filled all
+   fields and submitted; got a "Message sent" confirmation panel in place of the form.
+5. **Phone-width checks (tabs scroll, dialog margins, burger menu) — NOT performed.** The
+   browser automation environment available for this task does not reflow on resize
+   (`window.innerWidth` stays at desktop width regardless of window size), so this item
+   could not be genuinely exercised. **This needs manual verification on a real device or
+   real browser devtools before shipping.**
+
+No console errors were observed during the flows above.
