@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import dynamic from "next/dynamic";
+import { Loader2 } from "lucide-react";
 
 export type BookingMode = "booking" | "custom";
 
@@ -25,8 +26,26 @@ export type BookingMode = "booking" | "custom";
 const BookingDialog = dynamic(
   () =>
     import("@/components/booking/booking-dialog").then((m) => m.BookingDialog),
-  { ssr: false },
+  { ssr: false, loading: () => <BookingDialogLoading /> },
 );
+
+/**
+ * Shown only for a cold click that beats the idle prefetch (see the effect
+ * below) — otherwise the chunk is already cached and this never renders. A
+ * scrim + centred spinner in the same fixed, viewport-centred position the
+ * real dialog's overlay/content occupy, so the swap to the loaded dialog
+ * doesn't shift or flash anything.
+ */
+function BookingDialogLoading() {
+  return (
+    <div className="fixed inset-0 z-50 grid place-items-center bg-black/50">
+      <div role="status" className="flex flex-col items-center gap-2">
+        <Loader2 className="size-8 animate-spin text-white" aria-hidden="true" />
+        <span className="sr-only">Loading booking form…</span>
+      </div>
+    </div>
+  );
+}
 
 interface BookingContextValue {
   /** Open the booking dialog, optionally pre-selecting an equipment id. */
