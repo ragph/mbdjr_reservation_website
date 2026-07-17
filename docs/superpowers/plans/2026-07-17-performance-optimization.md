@@ -295,6 +295,91 @@ component still downloads. The mount gate is what defers the bytes."
 
 ---
 
+### Task 2b: Remove the hidden search console's static import
+
+**Added mid-execution.** Task 2 measured flat (1253.7 → 1255.7 KB) with `date-fns` and `react-day-picker` still in the initial payload. Root cause: a **third** entry point into the booking stack that this plan's §2.1 analysis missed — `fleet.tsx` statically imports `SearchBar`, which imports `DateRangePicker` → `react-day-picker` + `date-fns`. It is rendered inside `<div className="hidden">` (commit `f383381`), so it is CSS-hidden but fully bundled *and* hydrated.
+
+The plan claimed two entry points. There are three. Task 2's implementation is correct and unchanged by this — the shared libraries simply cannot leave while `SearchBar` holds them.
+
+**Decision (user, mid-execution):** remove the usage from `fleet.tsx`; leave `search-bar.tsx` on disk untouched. Nothing visible changes — it is `display:none` today — so the parity constraint holds. Re-enabling later means restoring the import and the block from `f383381`.
+
+**Files:**
+- Modify: `src/components/sections/fleet.tsx` — delete the `SearchBar` import (line 9) and the hidden `<div>` block wrapping it
+- Do NOT modify: `src/components/sections/search-bar.tsx` (stays on disk for future re-enable)
+
+- [ ] **Step 1: Remove the import and the hidden block**
+
+In `src/components/sections/fleet.tsx`, delete the import on line 9:
+
+```tsx
+import { SearchBar, type ClassFilter } from "@/components/sections/search-bar";
+```
+
+`ClassFilter` is still used by this file's `classFilter` state and the `ANY` constant, so re-import the type only, from the same module:
+
+```tsx
+import type { ClassFilter } from "@/components/sections/search-bar";
+```
+
+Then delete the hidden block and the fragment that only existed to host it:
+
+```tsx
+      {/* Search console hidden for now — re-enable by removing the `hidden` wrapper. */}
+      <div className="hidden">
+        <SearchBar
+          onSearch={(cat, cls) => {
+            setCategory(cat);
+            setClassFilter(cls);
+            scrollToFleet();
+          }}
+          onAdvanced={scrollToFleet}
+        />
+      </div>
+```
+
+Removing it leaves `scrollToFleet` with no caller — if so, remove it and the now-unused `useLenis` import too. `pnpm exec eslint src` will tell you; do not leave dead code behind.
+
+Leave a comment where the block was, so the next reader knows the console exists and why it is not here:
+
+```tsx
+      {/* The search console lives in search-bar.tsx but is not mounted: it was
+          parked in f383381, and importing it drags react-day-picker + date-fns
+          into first paint. Restore the import and block from f383381 to re-enable. */}
+```
+
+- [ ] **Step 2: Re-measure — expect green**
+
+```bash
+pnpm build && pnpm measure:js
+```
+
+Expected: `PASS`, exit 0 — all four libraries gone, given Task 3 has already deferred the contact form. If run before Task 3, expect `zod` + `react-hook-form` still listed and `date-fns` + `react-day-picker` gone.
+
+- [ ] **Step 3: Verify the fleet section still works**
+
+```bash
+pnpm dev
+```
+
+The search console is invisible today, so nothing should look different. Confirm: category tabs still filter, tabs still scroll sideways at phone width, and the fleet grid still renders all 8 machines.
+
+- [ ] **Step 4: Commit**
+
+```bash
+git add src/components/sections/fleet.tsx
+git commit -m "perf(fleet): drop the hidden search console's static import
+
+The console was parked behind \`display:none\` in f383381 but still
+imported, bundled and hydrated — dragging react-day-picker and date-fns
+into first paint for UI nobody can see. Deferring the booking dialog
+could not evict them while this held the door open.
+
+search-bar.tsx stays on disk; restore the import and block from f383381
+to bring it back."
+```
+
+---
+
 ### Task 3: Defer the contact form
 
 `contact.tsx` is a Server Component, so `ssr: false` cannot live there. This task adds the thin client wrapper that can own it.
