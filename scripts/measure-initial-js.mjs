@@ -44,7 +44,10 @@ for (const ref of refs) {
 
   const source = await readFile(file, "utf8").catch(() => "");
   for (const [lib, needle] of Object.entries(FINGERPRINTS)) {
-    if (source.includes(needle)) found.set(lib, ref.replace("chunks/", ""));
+    if (source.includes(needle)) {
+      const chunk = ref.replace("chunks/", "");
+      found.set(lib, [...(found.get(lib) ?? []), chunk]);
+    }
   }
 }
 
@@ -59,5 +62,5 @@ if (found.size === 0) {
 }
 
 console.log("\nFAIL — booking/validation libraries still in the initial payload:");
-for (const [lib, chunk] of found) console.log(`  ${lib.padEnd(18)} → ${chunk}`);
+for (const [lib, chunks] of found) console.log(`  ${lib.padEnd(18)} → ${chunks.join(", ")}`);
 process.exit(1);
