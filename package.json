@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "measure:js": "node scripts/measure-initial-js.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",
