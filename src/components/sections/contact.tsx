@@ -1,7 +1,7 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import { CONTACT } from "@/lib/site";
 import { Reveal } from "@/components/ui/reveal";
-import { ContactForm } from "@/components/sections/contact-form";
+import { ContactFormLazy } from "@/components/sections/contact-form-lazy";
 
 const CHANNELS = [
   {
@@ -79,7 +79,7 @@ export function Contact() {
             delay={120}
             className="rounded-xl border border-line bg-white p-6 min-[520px]:p-8"
           >
-            <ContactForm />
+            <ContactFormLazy />
           </Reveal>
         </div>
       </div>
