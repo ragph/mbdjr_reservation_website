@@ -92,7 +92,7 @@ export function EquipmentDetailsDialog({ equipment }: { equipment: Equipment }) 
           {/* Photo */}
           <div className="relative aspect-[16/9] bg-[linear-gradient(180deg,#F7F9FC,#EDF1F6)]">
             <Image
-              src={`/images/fleet/${equipment.id}.png`}
+              src={`/images/fleet/${equipment.id}.webp`}
               alt={equipment.name}
               fill
               sizes="560px"

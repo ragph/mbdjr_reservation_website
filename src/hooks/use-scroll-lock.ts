@@ -78,6 +78,12 @@ function release(lenis: Lenis | undefined) {
   const observer = new MutationObserver(() => {
     if (!document.body.hasAttribute("data-scroll-locked")) done();
   });
+  // Known hazard (remote): on the details→booking hand-off, this 2000ms cap can
+  // fire before the next lock's acquire() runs if the booking dialog's chunk is
+  // cold and its fetch takes >2s — scroll would unlock mid-hand-off, then
+  // re-lock once the dialog mounts, producing a brief visible scroll flash.
+  // Requires a cold chunk + >2s fetch + landing inside the ~260ms hand-off
+  // window, so it is rare; not restructured here — see final-review Fix notes.
   const timer = window.setTimeout(done, 2000); // fallback cap
   cancelPendingRestore = () => {
     observer.disconnect();

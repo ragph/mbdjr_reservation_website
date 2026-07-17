@@ -58,7 +58,7 @@ export function StepEquipment({
         <div className="mb-[18px] flex items-center gap-3.5 rounded-[12px] border border-line bg-mist p-3">
           <div className="relative h-[56px] w-[74px] shrink-0 overflow-hidden rounded-lg border border-line bg-[linear-gradient(180deg,#F7F9FC,#EDF1F6)]">
             <Image
-              src={`/images/fleet/${selected.id}.png`}
+              src={`/images/fleet/${selected.id}.webp`}
               alt={selected.name}
               fill
               sizes="74px"
