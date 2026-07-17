@@ -44,8 +44,9 @@ and `react-hook-form` (`shouldUnregister`).
 the static `import` pulls the whole tree into the initial bundle regardless.
 
 The same libraries are also reachable via `ContactForm`, which is rendered on the page and
-imports `zod` + `react-hook-form` directly. **Both entry points must be deferred** or zod
-and react-hook-form stay in the initial load.
+imports `zod` + `react-hook-form` directly. At the time this baseline was taken, two entry
+points were identified; execution later found a third — see §8, which also records why the
+"two entry points" framing here undercounted.
 
 ### 2.2 Images
 
@@ -170,8 +171,20 @@ reports `PASS — no booking/validation libraries in the initial payload.`
 and the booking/validation stack (zod, react-hook-form, date-fns, react-day-picker) is
 confirmed gone from the initial payload. But this is not the "evict the whole 583 KB chunk"
 story §2.1 first suggested, and per §6's own honesty criterion that's fine: the 583 KB
-chunk was partly shared code, so its disappearance doesn't equal an 583 KB reduction — the
-measured reduction is 457.8 KB. That's the number that counts.
+chunk was evidently partly shared code, so its disappearance doesn't equal an 583 KB
+reduction — the measured reduction is 457.8 KB. That's the number that counts.
+
+This is also a **first-paint measurement, not a total-bytes-downloaded measurement**.
+`booking-provider.tsx` fires `import("@/components/booking/booking-dialog")` on idle
+(`requestIdleCallback`, ~2-3s after load, falling back to a 2s `setTimeout`) for **every**
+visitor, regardless of booking intent — not just visitors who open the dialog. That chunk
+carries zod, react-hook-form, date-fns and react-day-picker, so most of the 457.8 KB
+reduction still transfers over the wire shortly after paint; it just arrives after the page
+is usable instead of before. `pnpm measure:js` structurally cannot see this — it only reads
+what `index.html` references, not what loads afterward. The code choice is correct (bytes
+traded for first-click latency is the right trade for the site's primary CTA), but the
+795.9 KB figure above should be read as a first-paint/TTI number, not as what a visitor's
+browser downloads in total.
 
 **What dominates the remaining ~796 KB.** Inspected the built chunks directly
 (`.next/static/chunks/*.js`, string-searched for library fingerprints) rather than
@@ -190,6 +203,21 @@ guessing:
 So the remaining weight is mostly React/Next.js itself plus the UI primitives (Radix),
 smooth-scroll (Lenis), toasts (Sonner), and icons (lucide-react) that render on every page
 load — none of which this pass was scoped to touch.
+
+**A third entry point, missed by §2.1.** §2.1's baseline analysis found two importers of
+the booking/validation stack — `BookingProvider` and `ContactForm` — and framed the fix as
+"both entry points must be deferred." Execution found a third mid-pass (recorded in the
+plan's Task 2b): `fleet.tsx` statically imported `SearchBar`, which pulls in
+`DateRangePicker` → `react-day-picker` + `date-fns`. It was rendered inside a
+`className="hidden"` wrapper, so it was invisible but still bundled and hydrated — Task 2's
+deferral of the booking dialog alone left `measure:js` flat (1253.7 → 1255.7 KB) because
+this held the door open. The fix was to remove the `SearchBar` usage from `fleet.tsx`
+entirely (not merely defer it), approved by the user mid-execution: since the console was
+already `display:none` and reachable by nobody, removing its import changes nothing a
+visitor can see, so it is consistent with the parity constraint in §3 despite that
+constraint's "defer, do not remove" framing being written before this case was known.
+`search-bar.tsx` remains on disk, untouched; the re-enable path (restore the import and the
+wrapper block) is preserved in commit `f383381`.
 
 Verified by driving the app on the already-running dev server (`pnpm dev`, port 3001) via
 browser automation:
@@ -214,4 +242,5 @@ browser automation:
    could not be genuinely exercised. **This needs manual verification on a real device or
    real browser devtools before shipping.**
 
-No console errors were observed during the flows above.
+No console errors surfaced during the flows above, though console capture began mid-session
+— this is a supporting signal, not a clean-load guarantee.

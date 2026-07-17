@@ -558,7 +558,7 @@ That is **6 references across 5 files** (`promos.tsx` has two). The spec says "5
 pnpm add -D sharp
 ```
 
-`sharp@0.34.5` is already in the pnpm store — it is an `optionalDependency` of Next itself — so this downloads nothing. It is needed anyway because pnpm only symlinks *direct* dependencies into `node_modules/`, so `import sharp from "sharp"` does not currently resolve from a project script.
+`sharp@0.34.5` is already in the pnpm store — it is an `optionalDependency` of Next itself. The expectation going in was that this would download nothing, but unpinned `pnpm add -D sharp` resolved to the latest `^0.35.3` instead of matching the store's `0.34.5`, so it *did* download a second copy (plus duplicate `@img/sharp-*` platform binaries) rather than reusing what was already there. It is needed anyway because pnpm only symlinks *direct* dependencies into `node_modules/`, so `import sharp from "sharp"` does not currently resolve from a project script. Pin to `^0.34.5` explicitly (`pnpm add -D sharp@^0.34.5`) to dedupe against Next's own copy instead.
 
 Dev-only is correct and does not weaken production image optimization: Next pulls its own copy through that optional dependency regardless of what this project declares.
 
