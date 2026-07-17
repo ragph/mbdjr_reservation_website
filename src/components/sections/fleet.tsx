@@ -1,12 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useLenis } from "lenis/react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SectionHead } from "@/components/sections/section-head";
 import { Reveal } from "@/components/ui/reveal";
 import { EquipmentCard } from "@/components/equipment/equipment-card";
-import { SearchBar, type ClassFilter } from "@/components/sections/search-bar";
+import type { ClassFilter } from "@/components/sections/search-bar";
 import {
   ALL_CATEGORIES,
   CATEGORIES,
@@ -21,7 +20,6 @@ const TABS: CategoryFilter[] = [ALL_CATEGORIES, ...CATEGORIES];
 export function Fleet() {
   const [category, setCategory] = useState<CategoryFilter>(ALL_CATEGORIES);
   const [classFilter, setClassFilter] = useState<ClassFilter>(ANY);
-  const lenis = useLenis();
 
   const list = useMemo(() => {
     const byCategory = filterFleet(category);
@@ -30,27 +28,11 @@ export function Fleet() {
       : byCategory.filter((f) => f.class === classFilter);
   }, [category, classFilter]);
 
-  const scrollToFleet = () => {
-    if (lenis) {
-      lenis.scrollTo("#fleet", { offset: -116 });
-    } else {
-      document.getElementById("fleet")?.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
     <>
-      {/* Search console hidden for now — re-enable by removing the `hidden` wrapper. */}
-      <div className="hidden">
-        <SearchBar
-          onSearch={(cat, cls) => {
-            setCategory(cat);
-            setClassFilter(cls);
-            scrollToFleet();
-          }}
-          onAdvanced={scrollToFleet}
-        />
-      </div>
+      {/* The search console lives in search-bar.tsx but is not mounted: it was
+          parked in f383381, and importing it drags react-day-picker + date-fns
+          into first paint. Restore the import and block from f383381 to re-enable. */}
 
       <section id="fleet" className="py-section">
         <div className="mx-auto max-w-site px-6">
