@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CalendarPlus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PRIMARY_NAV, SCROLL_SPY_IDS } from "@/lib/site";
 import { BrandLogo } from "@/components/layout/brand-logo";
@@ -34,7 +33,7 @@ export function SiteHeader() {
         </a>
 
         <nav
-          className="ml-2 hidden gap-[26px] nav:flex"
+          className="ml-auto hidden gap-[26px] nav:flex"
           aria-label="Primary"
         >
           {PRIMARY_NAV.map((item) => {
@@ -56,19 +55,17 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2.5">
-          {/* Desktop: full CTA. Mobile: compact CTA (the slide-out menu also
-              carries a full Request Booking button). */}
+        {/* Below `nav` the links are hidden, so this group needs the auto margin
+            to stay right. At `nav` and up the nav owns it — two auto margins
+            would split the free space and strand the nav mid-bar. */}
+        <div className="ml-auto flex items-center gap-2.5 nav:ml-0">
+          {/* Desktop only — below `nav` the slide-out menu carries the CTA. */}
           <BookingButton
             variant="red"
             size="brand"
             className="hidden nav:inline-flex"
           >
             Request Booking
-          </BookingButton>
-          <BookingButton variant="red" size="brandSm" className="nav:hidden">
-            <CalendarPlus className="size-4" />
-            Book
           </BookingButton>
           <MobileNav />
         </div>

@@ -52,7 +52,7 @@ export function Fleet() {
         />
       </div>
 
-      <section id="fleet" className="py-[72px]">
+      <section id="fleet" className="py-section">
         <div className="mx-auto max-w-site px-6">
           <SectionHead
             id="categories"
@@ -71,12 +71,16 @@ export function Fleet() {
             }}
             className="mb-[30px] items-center"
           >
-            <TabsList className="h-auto flex-wrap justify-center gap-2 bg-transparent p-0">
+            {/* Narrow screens: one no-wrap row that scrolls sideways. From 560px
+                up there's room to wrap into centred rows. */}
+            <TabsList className="h-auto w-full flex-nowrap justify-start gap-2 overflow-x-auto bg-transparent p-0 [scrollbar-width:none] min-[560px]:w-fit min-[560px]:flex-wrap min-[560px]:justify-center min-[560px]:overflow-x-visible [&::-webkit-scrollbar]:hidden">
               {TABS.map((tab) => (
                 <TabsTrigger
                   key={tab}
                   value={tab}
-                  className="rounded-full border border-line-strong bg-white px-4 py-2.5 font-display text-[12.5px] font-bold uppercase tracking-[0.05em] text-muted-ink shadow-none transition-colors hover:border-blue hover:text-blue data-[state=active]:border-red! data-[state=active]:bg-red! data-[state=active]:text-white! data-[state=active]:shadow-none!"
+                  /* flex-none overrides the base trigger's flex-1, which would
+                     otherwise squeeze the pills to fit instead of scrolling. */
+                  className="flex-none rounded-full border border-line-strong bg-white px-4 py-2.5 font-display text-[12.5px] font-bold uppercase tracking-[0.05em] text-muted-ink shadow-none transition-colors hover:border-blue hover:text-blue data-[state=active]:border-red! data-[state=active]:bg-red! data-[state=active]:text-white! data-[state=active]:shadow-none!"
                 >
                   {tab}
                 </TabsTrigger>

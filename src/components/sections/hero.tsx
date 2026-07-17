@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import { Parallax } from "@/components/ui/parallax";
 import { Reveal } from "@/components/ui/reveal";
 
 const STATS = [
@@ -11,15 +12,29 @@ const STATS = [
 export function Hero() {
   return (
     <section className="relative isolate overflow-hidden bg-ink text-white">
-      {/* Full-bleed machine photo */}
-      <Image
-        src="/images/hero-excavator.png"
-        alt="Hydraulic excavator on a construction site at sunset"
-        fill
-        priority
-        sizes="100vw"
-        className="-z-20 object-cover object-[72%_50%]"
-      />
+      {/* Full-bleed machine photo, drifting against the scroll so the machine
+          sits behind the copy rather than on the same plane as it.
+
+          The layer is bled 8% above and below and clipped by the section's
+          `overflow-hidden`. Parallax travel is capped at `speed × hero height`
+          (18%), which exceeds that bleed — but the shortfall only uncovers the
+          hero's *top* edge, and by the time travel passes 8% that edge is far
+          above the viewport. Holds for any hero taller than ~260px; this one
+          never renders under ~550px. Keep the bleed symmetric: on wide (width-
+          bound) viewports a centred bleed leaves the framing pixel-identical. */}
+      <Parallax
+        speed={0.18}
+        className="absolute inset-x-0 -top-[8%] -bottom-[8%] -z-20"
+      >
+        <Image
+          src="/images/hero-excavator.png"
+          alt="Hydraulic excavator on a construction site at sunset"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[72%_50%]"
+        />
+      </Parallax>
 
       {/* Legibility scrim — dark on the left for the copy, clearing toward the
           machine on the right; heavier on mobile where copy spans full width. */}
@@ -55,8 +70,15 @@ export function Hero() {
             </Button>
           </div>
           <div className="mt-[38px] flex flex-wrap gap-x-10 gap-y-5">
-            {STATS.map((s) => (
-              <div key={s.l}>
+            {STATS.map((s, i) => (
+              <div
+                key={s.l}
+                className={
+                  i > 0
+                    ? "min-[560px]:border-l min-[560px]:border-white/15 min-[560px]:pl-10"
+                    : ""
+                }
+              >
                 <div className="font-display text-[28px] leading-none font-black text-white">
                   {s.n}
                 </div>

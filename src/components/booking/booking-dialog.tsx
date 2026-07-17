@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
+import { useScrollLock } from "@/hooks/use-scroll-lock";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, X } from "lucide-react";
 import { toast } from "sonner";
@@ -51,6 +52,8 @@ export function BookingDialog({
   equipmentId,
   mode,
 }: BookingDialogProps) {
+  useScrollLock(open);
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       {open && (
@@ -164,7 +167,9 @@ function BookingFlow({
     <DialogContent
       ref={contentRef}
       showCloseButton={false}
-      className="flex max-h-[90vh] max-w-[560px] flex-col gap-0 overflow-hidden rounded-[18px] p-0"
+      className="flex max-h-[85vh] max-w-[calc(100%-2rem)] flex-col gap-0 overflow-hidden rounded-[18px] p-0 sm:max-w-[560px]"
+      onInteractOutside={(e) => e.preventDefault()}
+      onEscapeKeyDown={(e) => e.preventDefault()}
       onOpenAutoFocus={(e) => {
         e.preventDefault();
         requestAnimationFrame(() => {

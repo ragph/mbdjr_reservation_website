@@ -4,11 +4,11 @@ import { BookingButton } from "@/components/booking/booking-button";
 import { Reveal } from "@/components/ui/reveal";
 
 const CARD =
-  "relative isolate flex h-full min-h-[190px] flex-col justify-center overflow-hidden rounded-[18px] p-[34px] text-white transition-transform duration-300 ease-spring hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0";
+  "relative isolate flex h-full min-h-[230px] flex-col justify-center overflow-hidden rounded-[18px] p-[34px] text-white ring-1 ring-ink/10";
 
 export function Promos() {
   return (
-    <section id="rates" className="py-[72px]">
+    <section id="rates" className="py-section">
       <div className="mx-auto max-w-site px-6">
         <div className="grid grid-cols-1 gap-5 min-[860px]:grid-cols-2">
           {/* Reserve online */}
@@ -25,7 +25,7 @@ export function Promos() {
               />
               <span
                 aria-hidden="true"
-                className="absolute inset-0 -z-10 bg-[linear-gradient(105deg,var(--blue-700)_0%,var(--blue-700)_66%,rgba(30,90,168,0.6)_100%)] min-[860px]:bg-[linear-gradient(105deg,var(--blue-700)_0%,var(--blue-700)_48%,rgba(30,90,168,0.55)_74%,rgba(30,90,168,0.18)_100%)]"
+                className="absolute inset-0 -z-10 bg-[linear-gradient(105deg,var(--blue-700)_0%,var(--blue-700)_60%,rgba(30,90,168,0.45)_100%)] min-[860px]:bg-[linear-gradient(105deg,var(--blue-700)_0%,var(--blue-700)_42%,rgba(30,90,168,0.45)_68%,rgba(30,90,168,0.05)_100%)]"
               />
               <span className="font-display text-xs font-extrabold uppercase tracking-[0.16em] text-white/75">
                 Reserve Online
@@ -59,7 +59,7 @@ export function Promos() {
               />
               <span
                 aria-hidden="true"
-                className="absolute inset-0 -z-10 bg-[linear-gradient(105deg,#0B1320_0%,#0B1320_66%,rgba(20,31,49,0.66)_100%)] min-[860px]:bg-[linear-gradient(105deg,#0B1320_0%,#0B1320_48%,rgba(20,31,49,0.6)_74%,rgba(11,19,32,0.2)_100%)]"
+                className="absolute inset-0 -z-10 bg-[linear-gradient(105deg,#0B1320_0%,#0B1320_60%,rgba(20,31,49,0.5)_100%)] min-[860px]:bg-[linear-gradient(105deg,#0B1320_0%,#0B1320_42%,rgba(20,31,49,0.5)_68%,rgba(11,19,32,0.08)_100%)]"
               />
               <span className="font-display text-xs font-extrabold uppercase tracking-[0.16em] text-white/75">
                 Big Projects

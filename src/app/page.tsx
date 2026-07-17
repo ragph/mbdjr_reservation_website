@@ -8,6 +8,7 @@ import { Trust } from "@/components/sections/trust";
 import { Promos } from "@/components/sections/promos";
 import { HowItWorks } from "@/components/sections/how-it-works";
 import { Brands } from "@/components/sections/brands";
+import { Contact } from "@/components/sections/contact";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
         <Promos />
         <HowItWorks />
         <Brands />
+        <Contact />
       </main>
       <SiteFooter />
     </BookingProvider>

@@ -28,7 +28,7 @@ export const PRIMARY_NAV: (NavItem & { id: string })[] = [
   { label: "Categories", href: "#categories", id: "categories" },
   { label: "Rates", href: "#rates", id: "rates" },
   { label: "How It Works", href: "#how", id: "how" },
-  { label: "About", href: "#contact", id: "contact" },
+  { label: "Contact", href: "#contact", id: "contact" },
 ];
 
 /** Section ids tracked by the scroll-spy, in document order. */

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { type UseFormReturn } from "react-hook-form";
 import { type DateRange } from "react-day-picker";
 import {
@@ -18,7 +19,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { DateRangePicker } from "@/components/booking/date-range-picker";
-import { EquipmentSvg } from "@/components/equipment/equipment-svg";
 import { FLEET, getEquipmentById } from "@/lib/fleet";
 import { formatPHP } from "@/lib/rental";
 import { OPERATOR_OPTIONS } from "@/types/booking";
@@ -56,8 +56,14 @@ export function StepEquipment({
 
       {selected && (
         <div className="mb-[18px] flex items-center gap-3.5 rounded-[12px] border border-line bg-mist p-3">
-          <div className="size-[56px] w-[74px] shrink-0 overflow-hidden rounded-lg border border-line bg-white">
-            <EquipmentSvg name={selected.svg} className="size-full" />
+          <div className="relative h-[56px] w-[74px] shrink-0 overflow-hidden rounded-lg border border-line bg-[linear-gradient(180deg,#F7F9FC,#EDF1F6)]">
+            <Image
+              src={`/images/fleet/${selected.id}.png`}
+              alt={selected.name}
+              fill
+              sizes="74px"
+              className="object-cover object-center"
+            />
           </div>
           <div>
             <div className="font-display text-[15px] font-extrabold text-ink">

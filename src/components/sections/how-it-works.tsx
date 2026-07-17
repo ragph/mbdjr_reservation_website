@@ -1,62 +1,97 @@
-import { ArrowRight } from "lucide-react";
+import {
+  BadgeCheck,
+  Clock,
+  SlidersHorizontal,
+  Truck,
+  type LucideIcon,
+} from "lucide-react";
 import { SectionHead } from "@/components/sections/section-head";
 import { Reveal } from "@/components/ui/reveal";
+import { BookingButton } from "@/components/booking/booking-button";
 
-const STEPS = [
+const STEPS: {
+  n: string;
+  icon: LucideIcon;
+  title: string;
+  desc: string;
+  meta: string;
+}[] = [
   {
-    n: "1",
+    n: "01",
+    icon: SlidersHorizontal,
     title: "Choose Equipment & Dates",
     desc: "Filter the fleet, select the machine you need, and set your pickup and return window.",
+    meta: "About 3 minutes online",
   },
   {
-    n: "2",
+    n: "02",
+    icon: BadgeCheck,
     title: "Confirm Availability & Rate",
     desc: "We check the machine against your dates and send a confirmed quote within one business hour.",
+    meta: "Quote within 1 business hour",
   },
   {
-    n: "3",
+    n: "03",
+    icon: Truck,
     title: "We Deliver To Your Site",
     desc: "Hauling, operator and support are arranged. The unit arrives ready to work on your schedule.",
+    meta: "Delivered on your schedule",
   },
 ];
 
 export function HowItWorks() {
   return (
-    <section id="how" className="bg-ink py-[72px] text-white">
+    <section id="how" className="bg-ink py-section text-white">
       <div className="mx-auto max-w-site px-6">
         <SectionHead eyebrow="Booking" title="How It Works" dark>
           Three steps from browsing to boots-on-site. No paperwork upfront —
           reserve first, confirm details after.
         </SectionHead>
 
-        <div className="relative">
-          <span
-            aria-hidden="true"
-            className="absolute left-[16%] right-[16%] top-[54px] hidden border-t-2 border-dashed border-ink-700 min-[860px]:block"
-          />
-          <div className="grid grid-cols-1 gap-5 min-[860px]:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 min-[860px]:grid-cols-3">
           {STEPS.map((step, i) => (
             <Reveal
               key={step.n}
               delay={i * 110}
-              className="relative rounded-[12px] border border-ink-700 bg-ink-800 p-[26px]"
+              className="relative rounded-[14px] border border-ink-700 bg-ink-800 p-[26px] transition-colors duration-200 ease-standard hover:border-blue/70"
             >
-              <div className="relative z-[1] font-display text-[44px] font-black leading-none text-red">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-4 right-5 font-display text-[56px] leading-none font-black text-white/[0.06] select-none"
+              >
                 {step.n}
+              </span>
+
+              <div className="flex size-[46px] items-center justify-center rounded-[12px] bg-white/5 ring-1 ring-white/10">
+                <step.icon
+                  className="size-[22px] text-red"
+                  strokeWidth={2.25}
+                  aria-hidden="true"
+                />
               </div>
-              <h3 className="mb-2 mt-2.5 text-lg font-extrabold text-white">
+
+              <div className="mt-5 font-display text-[11px] font-extrabold uppercase tracking-[0.14em] text-red">
+                Step {step.n}
+              </div>
+              <h3 className="mt-1.5 mb-2 text-lg font-extrabold text-white">
                 {step.title}
               </h3>
               <p className="text-sm text-[#a7b2c2]">{step.desc}</p>
-              {i < STEPS.length - 1 && (
-                <span className="absolute -right-3.5 top-1/2 z-[2] hidden -translate-y-1/2 text-red min-[860px]:block">
-                  <ArrowRight className="size-7" strokeWidth={2.5} aria-hidden="true" />
-                </span>
-              )}
+
+              <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1.5 text-xs font-semibold text-[#c4cddb] ring-1 ring-white/10">
+                <Clock className="size-3.5 text-[#7fa8dc]" aria-hidden="true" />
+                {step.meta}
+              </div>
+
             </Reveal>
           ))}
-          </div>
         </div>
+
+        <Reveal delay={330} className="mt-10 text-center">
+          <BookingButton variant="red" size="brand">
+            Start a booking
+          </BookingButton>
+        </Reveal>
       </div>
     </section>
   );
