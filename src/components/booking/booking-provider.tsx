@@ -34,7 +34,13 @@ const BookingDialog = dynamic(
  * below) — otherwise the chunk is already cached and this never renders. A
  * scrim + centred spinner in the same fixed, viewport-centred position the
  * real dialog's overlay/content occupy, so the swap to the loaded dialog
- * doesn't shift or flash anything.
+ * doesn't shift. The real overlay's fade-in does replay briefly when it
+ * mounts — a short flicker on the cold-cache path, which beats the
+ * alternative of the click appearing to do nothing.
+ *
+ * Note: useScrollLock lives inside booking-dialog.tsx (in the not-yet-loaded
+ * chunk), so the page is still scrollable behind the fallback until the real
+ * dialog mounts. Scroll position is preserved, so there is no jump.
  */
 function BookingDialogLoading() {
   return (

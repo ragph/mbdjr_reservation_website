@@ -189,6 +189,7 @@ browser downloads in total.
 **What dominates the remaining ~796 KB.** Inspected the built chunks directly
 (`.next/static/chunks/*.js`, string-searched for library fingerprints) rather than
 guessing:
+(Chunk hashes are from the pre-fix build and rotate between builds — the sizes and the conclusion hold; the filenames are illustrative.)
 
 - The two largest chunks, `3hm4udpnd6vck.js` (222 KB, contains a `react-dom` fingerprint)
   and `0ok8nn7tsw3-9.js` (191 KB, contains a `Scheduler` fingerprint), are React/React-DOM
