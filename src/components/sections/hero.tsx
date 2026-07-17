@@ -27,7 +27,7 @@ export function Hero() {
         className="absolute inset-x-0 -top-[8%] -bottom-[8%] -z-20"
       >
         <Image
-          src="/images/hero-excavator.png"
+          src="/images/hero-excavator.webp"
           alt="Hydraulic excavator on a construction site at sunset"
           fill
           priority

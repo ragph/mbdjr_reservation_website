@@ -17,7 +17,7 @@ export function Promos() {
               className={`${CARD} bg-[linear-gradient(120deg,var(--blue-700),var(--blue))]`}
             >
               <Image
-                src="/images/promo-booking.png"
+                src="/images/promo-booking.webp"
                 alt=""
                 fill
                 sizes="(min-width:860px) 50vw, 100vw"
@@ -51,7 +51,7 @@ export function Promos() {
               className={`${CARD} bg-[linear-gradient(120deg,#0B1320,var(--ink-700))]`}
             >
               <Image
-                src="/images/promo-project.png"
+                src="/images/promo-project.webp"
                 alt=""
                 fill
                 sizes="(min-width:860px) 50vw, 100vw"

@@ -31,7 +31,7 @@ export function EquipmentCard({ equipment }: { equipment: Equipment }) {
           {equipment.availability}
         </Badge>
         <Image
-          src={`/images/fleet/${equipment.id}.png`}
+          src={`/images/fleet/${equipment.id}.webp`}
           alt={equipment.name}
           fill
           sizes="(min-width:1080px) 25vw, (min-width:860px) 33vw, (min-width:560px) 50vw, 100vw"
