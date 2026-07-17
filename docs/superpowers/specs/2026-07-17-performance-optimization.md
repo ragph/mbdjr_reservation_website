@@ -156,7 +156,7 @@ The form needs a thin Client wrapper:
 
 | | before | after |
 |---|---|---|
-| Initial JS (chunks referenced by `index.html`) | 1253.7 KB | 795.9 KB |
+| Initial JS (chunks referenced by `index.html`) | 1253.7 KB | 796.3 KB |
 | Booking libs in initial payload | zod, react-hook-form, date-fns, react-day-picker | none |
 | `public/` | 21 MB | 1.2 MB |
 
@@ -167,23 +167,23 @@ worktree with the same measurement script — not copied from earlier task outpu
 match what was reported at the start of this pass. `pnpm measure:js` on the current branch
 reports `PASS — no booking/validation libraries in the initial payload.`
 
-**Honest read of the JS number.** The reduction is real — 1253.7 → 795.9 KB, a 36.5% cut —
+**Honest read of the JS number.** The reduction is real — 1253.7 → 796.3 KB, a 36.5% cut —
 and the booking/validation stack (zod, react-hook-form, date-fns, react-day-picker) is
 confirmed gone from the initial payload. But this is not the "evict the whole 583 KB chunk"
 story §2.1 first suggested, and per §6's own honesty criterion that's fine: the 583 KB
 chunk was evidently partly shared code, so its disappearance doesn't equal an 583 KB
-reduction — the measured reduction is 457.8 KB. That's the number that counts.
+reduction — the measured reduction is 457.4 KB. That's the number that counts. (Measured after the final review fixes; the booking dialog's loading fallback and related cleanup account for the 0.4 KB difference from the pre-fix figure of 795.9 KB.)
 
 This is also a **first-paint measurement, not a total-bytes-downloaded measurement**.
 `booking-provider.tsx` fires `import("@/components/booking/booking-dialog")` on idle
 (`requestIdleCallback`, ~2-3s after load, falling back to a 2s `setTimeout`) for **every**
 visitor, regardless of booking intent — not just visitors who open the dialog. That chunk
-carries zod, react-hook-form, date-fns and react-day-picker, so most of the 457.8 KB
+carries zod, react-hook-form, date-fns and react-day-picker, so most of the 457.4 KB
 reduction still transfers over the wire shortly after paint; it just arrives after the page
 is usable instead of before. `pnpm measure:js` structurally cannot see this — it only reads
 what `index.html` references, not what loads afterward. The code choice is correct (bytes
 traded for first-click latency is the right trade for the site's primary CTA), but the
-795.9 KB figure above should be read as a first-paint/TTI number, not as what a visitor's
+796.3 KB figure above should be read as a first-paint/TTI number, not as what a visitor's
 browser downloads in total.
 
 **What dominates the remaining ~796 KB.** Inspected the built chunks directly
